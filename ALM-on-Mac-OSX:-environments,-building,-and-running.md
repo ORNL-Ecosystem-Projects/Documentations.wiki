@@ -1,6 +1,6 @@
 # ALM on Mac: Environments, Building, and Running
 
-**** NOTE: Users will have to install its own [**gcc compilers, mpich(or openmpi)**](Gcc installation on mac), [**HDF5, NETCDF**](Hdf5 and netcdf4 installation on mac), etc.  AND manually modify relevant directories below. ****
+**** NOTE: Users will have to install its own [**gcc compilers, mpich(or openmpi)**](Gcc installation on mac)https://github.com/fmyuan/E3SM/wiki/GCC-Installation-on-Mac, [**HDF5, NETCDF**](Hdf5 and netcdf4 installation on mac), etc.  AND manually modify relevant directories below. ****
 
 ## I. Environments
 
@@ -169,6 +169,5 @@ $HOME/project_acme/scratch/testalm
 NOTE: the run direcory is:
 
    $HOME/project_acme/scratch/testalm/run
-
 
 
