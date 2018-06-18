@@ -1,6 +1,6 @@
 # HDF5 and NETCDF4 Installation on Mac
 
-For CLM model, NETCDF for FORTRAN is required. NETCDF4 is preferred and requires HDF5. HDF5 is required by PFLOTRAN. For those two libraries, parallel-enabled building is required, so they must be compiled with MPI compilers. Here is how to build them with [MPICH-3.2 built with GCC-5.4.0] ().
+For CLM model, NETCDF for FORTRAN is required. NETCDF4 is preferred and requires HDF5. HDF5 is required by PFLOTRAN. For those two libraries, parallel-enabled building is required, so they must be compiled with MPI compilers. Here is how to build them with [MPICH-3.2 built with GCC-5.4.0] (https://github.com/fmyuan/E3SM/wiki/GCC-Installation-on-Mac).
 
 ## HDF5
 Here, as example, HDF5-1.8.17 is going to build, as following:
