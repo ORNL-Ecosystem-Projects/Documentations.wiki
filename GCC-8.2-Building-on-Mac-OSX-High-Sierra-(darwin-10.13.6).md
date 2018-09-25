@@ -70,13 +70,64 @@ It's better to do the building and installing outside the source code folder.
 ```
 mkdir gcc_builddir
 cd gcc_builddir
-../gcc-8.2.0/configure --prefix=/usr/local/gfortran-8.x --enable-languages=c,c++,fortran --enable-bootstrap --with-system-zlib --with-build-config=bootstrap-debug CC=/usr/bin/gcc CXX=/usr/bin/g++
+../gcc-8.2.0/configure --prefix=/usr/local/gfortran-8.x --enable-languages=c,c++,fortran --enable-bootstrap --with-system-zlib --with-build-config=bootstrap-debug --disable-multilib CC=/usr/bin/gcc CXX=/usr/bin/g++
 make all
 sudo make install
 ```
+
+###
 `make all` usually takes a long time to finish.
+### Work-arounds on 1 (maybe 2) errors - ```very important```
+***clang `-static-libgcc` error in stage 3***
+*This error (very likely) appears from:*
+```
+EXTRA_TARGET_FLAGS = \
+    'AR=$$(AR_FOR_TARGET)' \
+    'AS=$(COMPILER_AS_FOR_TARGET)' \
+    'CC=$$(CC_FOR_TARGET) $$(XGCC_FLAGS_FOR_TARGET) $$(TFLAGS)' \
+    'CFLAGS=$$(CFLAGS_FOR_TARGET)' \
+    'CXX=$$(CXX_FOR_TARGET) -B$$r/$$(TARGET_SUBDIR)/libstdc++-v3/src/.libs \
+    -B$$r/$$(TARGET_SUBDIR)/libstdc++-v3/libsupc++/.libs \
+    $$(XGCC_FLAGS_FOR_TARGET) $$(TFLAGS)' \
+    'CXXFLAGS=$$(CXXFLAGS_FOR_TARGET)' \
+    'DLLTOOL=$$(DLLTOOL_FOR_TARGET)' \
+    'GOC=$$(GOC_FOR_TARGET) $$(XGCC_FLAGS_FOR_TARGET) $$(TFLAGS)' \
+    'GOCFLAGS=$$(GOCFLAGS_FOR_TARGET)' \
+    'LD=$(COMPILER_LD_FOR_TARGET)' \
+    'LDFLAGS=$$(LDFLAGS_FOR_TARGET)' \
+    'LIBCFLAGS=$$(LIBCFLAGS_FOR_TARGET)' \
+    'LIBCXXFLAGS=$$(LIBCXXFLAGS_FOR_TARGET)' \
+    'NM=$(COMPILER_NM_FOR_TARGET)' \
+    'OBJDUMP=$$(OBJDUMP_FOR_TARGET)' \
+    'OBJCOPY=$$(OBJCOPY_FOR_TARGET)' \
+    'RANLIB=$$(RANLIB_FOR_TARGET)' \
+    'READELF=$$(READELF_FOR_TARGET)' \
+    'WINDRES=$$(WINDRES_FOR_TARGET)' \
+    'WINDMC=$$(WINDMC_FOR_TARGET)' \
+    'XGCC_FLAGS_FOR_TARGET=$(XGCC_FLAGS_FOR_TARGET)' \
+    'STAGE1_LDFLAGS=$$(POSTSTAGE1_LDFLAGS)' \ # <----- Here?
+    'STAGE1_LIBS=$$(POSTSTAGE1_LIBS)' \
+    "TFLAGS=$$TFLAGS"
+
+TARGET_FLAGS_TO_PASS = $(BASE_FLAGS_TO_PASS) $(EXTRA_TARGET_FLAGS)
+
+```
+***Workaround** - commenting that marked line, **AND**, since this `$(EXTRA_TARGET_FLAGS)` is also inserted in the following line `TARGET_FLAGS_TO_PASS = $(BASE_FLAGS_TO_PASS) $(EXTRA_TARGET_FLAGS)`, I duplicated the original as `(EXTRA_TARGET1_FLAGS)`, which inserted into `TARGET_FLAGS_TO_PASS`, as following*
+```
+TARGET_FLAGS_TO_PASS = $(BASE_FLAGS_TO_PASS) $(EXTRA_TARGET1_FLAGS)
+```
+
+
+***(maybe) UNKNOWN error point to around Line 981 in Makefile in stage 3 or 4???*** 
+```
+	$(MAKE) $(RECURSE_FLAGS_TO_PASS) `cat stage_final`-bubble
+```
+***Workaround** - find out which library or folder this break-out occurred (usually compiling message will print out where the building exit, **AND then** directly go to that folder and explicitly issue command 'make' to finish the compiling, **AND back** to build directory to continue the compilation*
+###
 
 `make check` doesn't work, if no GNU autogen package.
+
+###
 
 ## MPICH Installation, with mixed compilers - clang, clang++, and gfortran
 For CLM and PFLOTRAN, it needs MPI. MPICH is a good choice. It MUST be built with consistent compilers from above. 
