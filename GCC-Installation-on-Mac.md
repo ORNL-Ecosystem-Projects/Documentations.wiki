@@ -1,5 +1,7 @@
 # GCC Installation on Mac
 
+**UPDATED for [High Sierra (darwin 10.13.6)](https://github.com/fmyuan/E3SM/wiki/GCC-8.2-Building-on-Mac-OSX-High-Sierra-(darwin-10.13.6)#gcc-82-installation-on-mac-osx-high-sierra)**
+
 Mac Linux-alike OS doesn't provide upgraded GNU Compliers (GCC), other than LLVM Clang. It says having a gcc and g++ compilers, but actually its Clang (compatible with GCC). Unfortunately and obviously, it doesn't work with FORTRAN code.
 
 ## GNU tools/packages, required by GCC but not provided or upgraded by Apple Inc.
