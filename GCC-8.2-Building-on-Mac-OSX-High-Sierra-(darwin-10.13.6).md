@@ -44,7 +44,7 @@ It's suggested that ***nearly most recent*** stable releases are downloaded from
 ## GCC Installation
 
 ### GCC package from GNU ftp sites has compatibility issues with Mac OSX High Sierra. Fortunately it's patched well by a few open-source packages, like `macport`, `homebrew`, `spack`, etc.
-### *FYI, a full package may be download ```here```.*
+### *FYI, a full package may be downloaded [```here```](gcc-8.2.0_osxhighsierra.tar.bzip2).*
 ###
 
 (1) **prerequisites**
