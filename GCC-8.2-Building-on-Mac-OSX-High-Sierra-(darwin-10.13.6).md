@@ -44,7 +44,7 @@ It's suggested that ***nearly most recent*** stable releases are downloaded from
 ## GCC Installation
 
 ### GCC package from GNU ftp sites has compatibility issues with Mac OSX High Sierra. Fortunately it's patched well by a few open-source packages, like `macport`, `homebrew`, `spack`, etc.
-### *FYI, a full package may be downloaded [```here```](gcc-8.2.0_osxhighsierra.tar.bzip2).*
+### *FYI, a full package, including prerequisites and modifications discussed below, may be downloaded [```here```](gcc-8.2.0_osxhighsierra.tar.bzip2).*
 ###
 
 (1) **prerequisites**
@@ -151,4 +151,9 @@ Then build and install, as following:
 make all
 make check
 sudo make install
+```
+
+**ANOTHER Tip: when building ELM with this mpich and clang/clang++/gfortran, there is an error relevant to ```__TEXT,text__``` in libcsm_share.a. What you need to do is to modify building options related to ```-mcmodel=```**
+```
+ -mcmodel=small
 ```
