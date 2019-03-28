@@ -63,13 +63,13 @@ $CCSI_DIR/proj-shared/project_acme/ACME-inputdata/
 ```
 We try to keep a minimal but full copy of ACME inputdata in this folder, because most CCSI users don't have access right to ACME data repository.   
 
-## ++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+## +++++++++++++++++++++++++++++++++++
 
 ## II. CASE 1: single-point user-defined datm-clm (3 Examples).
 
-### --------------------------------------------------------------------------------------------------------
+### ---------------------------------------------------------------------------
 
-[**NOTE:** *For ELM CUSTOMIZED configuration with options of CPL_BYPASS & User-defined PFT*](https://code.ornl.gov/alm-pflotran/clm-pf-tools/wikis/elm-model-customizing-(1)-cpl_bypass)
+[**NOTE:** *For ELM CUSTOMIZED configuration with options of CPL_BYPASS & User-defined PFT*](https://github.com/fmyuan/E3SM/wiki/elm-model-customizing-(1)-cpl_bypass)
 
 ### II-1. ELM only test, with user-defined DATM dataset
 
@@ -136,7 +136,7 @@ taxmode = "cycle", "extend", "extend"
 
 
 
-### --------------------------------------------------------------------------------------------------------
+### ----------------------------------------------------------------------------------------
 
 ### II-2. RUN with PFLOTRAN coupled (```BGC only``` in this case)
 
@@ -172,7 +172,7 @@ taxmode = "cycle", "extend", "extend"
 
 
 
-### --------------------------------------------------------------------------------------------------------
+### --------------------------------------------------------------------------------
 
 ### II-3. ELM only, with user-defined PFT, 1 point Grid-level GSWP3v1, 6 Ecotypes at NGEE-Arctic Kougarok Sites.
 
@@ -415,7 +415,7 @@ FINALLY, adding user-defined LULC into ```user_nl_clm```, as following:
  flanduse_timeseries = '/lustre/or-hydra/cades-ccsi/proj-shared/project_acme/cesminput_ngee/lnd/clm2/surfdata_map/landuse.timeseries_51x63pt_kougarok-NGEE_TransA_simyr1850_c181115-sub12.nc'
 ```
 
-## ++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+## +++++++++++++++++++++++++++++++++++++++++++++++
 
 ## IV. DEBUGGING
 
