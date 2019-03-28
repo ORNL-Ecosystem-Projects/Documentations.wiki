@@ -5,6 +5,9 @@
 [A General Guide on Mac OS](https://github.com/fmyuan/E3SM/wiki/ALM-on-Mac-OSX:-environments,-building,-and-running) 
 
 **UPDATED (2018-09-25): GCC 8.2 installation for** [High Sierra (darwin 10.13.6)](https://github.com/fmyuan/E3SM/wiki/GCC-8.2-Building-on-Mac-OSX-High-Sierra-(darwin-10.13.6)#gcc-82-installation-on-mac-osx-high-sierra)
+
+[A Briefing Guide on CADES@ornl](https://github.com/fmyuan/E3SM/wiki/ELM-on-cades,-or-condo:-environments,-building,-and-running)
+
 ## PFLOTRAN How-To
 
 ### (1) Building PFLOTRAN library
