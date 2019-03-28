@@ -61,13 +61,19 @@ This is a [```**Branched copy of master commit 4df907a on Dec. 6, 2018**```](htt
 ```
 $CCSI_DIR/proj-shared/project_acme/ACME-inputdata/
 ```
-We try to keep a minimal but full copy of ACME inputdata in this folder, because most CCSI users don't have access right to ACME data repository.   
+We try to keep a minimal but full copy of ACME inputdata in this folder, because most CCSI users don't have access right to ACME data repository. 
+
+##### **Additionally,** for NGEE-Arctic Project, we have the following site-specific input data.
+```
+$CCSI_DIR/proj-shared/project_acme/cesminput_ngee/
+```
+
 
 ## +++++++++++++++++++++++++++++++++++
 
 ## II. CASE 1: single-point user-defined datm-clm (3 Examples).
 
-### ---------------------------------------------------------------------------
+### -----------------------------------------------------------------
 
 [**NOTE:** *For ELM CUSTOMIZED configuration with options of CPL_BYPASS & User-defined PFT*](https://github.com/fmyuan/E3SM/wiki/elm-model-customizing-(1)-cpl_bypass)
 
@@ -136,7 +142,7 @@ taxmode = "cycle", "extend", "extend"
 
 
 
-### ----------------------------------------------------------------------------------------
+### ------------------------------------------------------------------------
 
 ### II-2. RUN with PFLOTRAN coupled (```BGC only``` in this case)
 
@@ -159,7 +165,7 @@ taxmode = "cycle", "extend", "extend"
   --id CLM_PFLOTRAN_SOURCE_DIR --val lustre/or-hydra/cades-ccsi/proj-shared/models/pflotran-interface/src/clm-pflotran # modify as needed
 ``` 
 
-* **(b) COMPILING**, clean the build and compile the model as usual. But before this, you need to make sure ```libpflotran.a``` has been compiled in the ```CLM_PFLOTRAN_SOURCE_DIR```, as instructed [here](https://code.ornl.gov/alm-pflotran/clm-pf-tools/wikis/clm-pflotran-library).
+* **(b) COMPILING**, clean the build and compile the model as usual. But before this, you need to make sure ```libpflotran.a``` has been compiled in the ```CLM_PFLOTRAN_SOURCE_DIR```, as instructed [here](https://github.com/fmyuan/E3SM/wiki/clm-pflotran-library).
 
 * **(c) RUNNING**, run the model as usual. For this case, edit ```env_run.xml``` to run 5 model-years:
 ```
