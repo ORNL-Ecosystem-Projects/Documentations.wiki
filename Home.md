@@ -15,3 +15,6 @@ See [PFLOTRAN-ELM interface README](https://github.com/fmyuan/pflotran-elm-inter
 
 ### (2) Building ELM with PFLOTRAN library
 [STEP-by-STEP briefing](https://github.com/fmyuan/E3SM/wiki/Compiling-and-Run-ELM-PFLOTRAN#building-elm-with-pflotran-library)
+
+### (3) PETSc library
+[PETSc library for PFLOTRAN](https://github.com/fmyuan/E3SM/wiki/petsc-for-pflotran)
