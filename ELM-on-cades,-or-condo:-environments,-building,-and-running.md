@@ -55,7 +55,7 @@ This is fully-forked repository, https://github.com/fmyuan/E3SM, of [```trunk E3
 ```
 $CCSI_DIR/proj-shared/models/e3sm/
 ```
-This is a [```**Branched copy of master commit 4df907a on Dec. 6, 2018**```](https://github.com/E3SM-Project/E3SM/tree/4df907a386ebbe337a58f4decd2bb08078ee05ea), BUT with neccsary modification for working on CADES and tailored for NGEE-Arctic Project, especially for coupling ELM and PFLOTRAN. So normally go to this model directory to create a new case, with ***'-mach cades'*** option (see below). The branch is named as [```fmyuan/lnd/elm-userpft```](https://github.com/E3SM-Project/E3SM/tree/fmyuan/lnd/elm-userpft)
+This is a [```**Branched copy of master commit 4df907a on Dec. 6, 2018**```](https://github.com/E3SM-Project/E3SM/tree/4df907a386ebbe337a58f4decd2bb08078ee05ea), BUT with neccsary modification for working on CADES and tailored for NGEE-Arctic Project, especially for coupling ELM and PFLOTRAN. So normally go to this model directory to create a new case, with ***'-mach cades'*** option (see below). The branch is named as [```fmyuan/lnd/elm-userpft_v2```](https://github.com/E3SM-Project/E3SM/tree/fmyuan/lnd/elm-userpft_v2)
 
 #### E3SM input data on CADES
 ```
@@ -82,15 +82,15 @@ $CCSI_DIR/proj-shared/project_acme/cesminput_ngee/
 * **STEP 1. Create a PTCLM case**
 
 ```
-  1) cd $CCSI_DIR/proj-shared/models/ACME-fmyuan/cime/scripts
+  1) cd $CCSI_DIR/proj-shared/models/E3SM/cime/scripts
 
-  2) ./create_newcase --case /lustre/or-hydra/cades-ccsi/proj-shared/project_acme/cases/ELMv1pf_US-Brw_I1850CNPRDCTCBC --res CLM_USRDAT --mach cades --compiler gnu --compset I1850CNPRDCTCBC --project ccsi --walltime 00:30:00
+  2) ./create_newcase --case /lustre/or-hydra/cades-ccsi/proj-shared/project_acme/cases/testELM_US-Brw_I1850CNPRDCTCBC --res CLM_USRDAT --mach cades --compiler gnu --compset I1850CNPRDCTCBC --project ccsi --walltime 00:30:00
 ```
 
 * **STEP 2. Build the case created in STEP 1 (user-defined 1 point dataset, namely '1x1pt_US-Brw' from 1985-2015)**
 
 ```  
-  3) cd /lustre/or-hydra/cades-ccsi/proj-shared/project_acme/cases/ELMv1pf_US-Brw_I1850CNPRDCTCBC
+  3) cd /lustre/or-hydra/cades-ccsi/proj-shared/project_acme/cases/testELM_US-Brw_I1850CNPRDCTCBC
 
   4) ./xmlchange, OR, vi env_run.xml
              --id SAVE_TIMING --val FALSE
@@ -129,7 +129,7 @@ taxmode = "cycle", "extend", "extend"
 ```
 
 ***NOTES:*** 
-*(a) the run direcory is:```$CCSI_DIR/scratch/$USER/ELMv1pf_US-Brw_I1850CNPRDCTCBC/run```
+*(a) the run direcory is:```$CCSI_DIR/scratch/$USER/testELM_US-Brw_I1850CNPRDCTCBC/run```
       
 *(b) The run length is 5 days, with monthly output, i.e. NO real data write out EXCEPT for restart files at the end. 
 
