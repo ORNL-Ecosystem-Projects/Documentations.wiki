@@ -6,10 +6,11 @@
 
 ## I. MODEL
 
-* **E3SM https://github.com/E3SM-Project/E3SM.git, ***Branch***: ```fmyuan/lnd/elm-userpft```**
+* **E3SM https://github.com/E3SM-Project/E3SM.git, ***Branch***: ```fmyuan/lnd/elm-userpft_v2```**
 
 *There are 4-5 forms of this configuration, upon what meteorological dataset to drive the land model. We will demonstrate 2 of them as following: ```(1) 'site' - user-provided point metdata ```; and ```(2) 'GSWP3v1_daymet' - GSWP3 v1 adjusted with Daymet ```*
 
+* As for directly run OLMT for 1 global grid only, with modified land domain & surface data, the example script is in this link: https://github.com/dmricciuto/OLMT/blob/Arctic-userpft/site_fullrun_userpft_example.sh
 
 ## ++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
