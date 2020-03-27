@@ -13,6 +13,8 @@
 ### (1) Building PFLOTRAN library
 See [PFLOTRAN-ELM interface README](https://github.com/fmyuan/pflotran-elm-interface#readme)
 Or,
+[PFLOTRAN-ELM interface source code INSTRUCTIONS](https://github.com/fmyuan/pflotran-elm-interface/tree/pflotran-elm-interface/src/pflotran-elm-interface)
+Or,
 [PFLOTRAN-ELM interface wiki](https://github.com/fmyuan/pflotran-elm-interface/wiki)
 
 ### (2) Building ELM with PFLOTRAN library (*UPDATED @2019-08-06*)
