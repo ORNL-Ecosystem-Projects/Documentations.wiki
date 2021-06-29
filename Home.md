@@ -1,5 +1,85 @@
 # Welcome to the E3SM LAND MODEL (ELM)-PFLOTRAN coupled WIKI
 
+## ELM Briefing
+
+### (1) _Codes_, _Inputdata_, and _Scripts_ for configuring, building, and running.
+
+#### _Model Codes_ (really mathematical algorithms)
+E3SM codes are separately into individual components, external submodules, CIME, etc.
+ELM codes are housed in $E3SM_ROOT/components/elm/src
+
+#### _Input data_
+The Inputs, usually in separate directory, are huge (~12T) for E3SM, even for offline ELM. But offline ELM does actually not require all of them. For one point (grid) offline ELM, the input data is about ~800M, but usually what data required is unknown to users.
+
+Example point data (full package for a few sites): [NGEE-Arctic point ELM input](https://github.com/fmyuan/pflotran-elm-interface)https://github.com/fmyuan/pflotran-elm-interface
+
+**THREE (3) datasets**: I) _domain_ (mesh): under share/domains/domain.clm; II) (atm.)_forcing_: under atm/datm7/; III) _land surface_ properties (inc. parameters): under lnd/clm2/, including- './paramdata/' for parameter files, './surfdata_map' for surface property files, ... 
+
+#### _Scripts & Settings_
+E3SM contains **a huge amount** of _Scripts & Settings_ to set up, build and run model(s), and/or to process inputs/outputs. Scripts in various languages, including python, shell, perl, xml, ...
+
+Most important Scripts/Settings: './cime', './cime_config' (for machine settings, and component building).
+
+#### Cases & Runs
+For an application, user will create a **'CASE'**, which usually under pre-defined or user-defined directory (CASE_ROOT).
+
+For an established CASE, model usually runs in 2 or 3 stages. 
+
+**Pre-1850 SPINUP**, for obtaining an equilibrium state under pre-defined forcing period and fixed surface properties.  During this Pre-1850 SPINUP, it's needed in some cases to do an accelerated SPINUP (**'ad_spinup'**) for speeding up some very slow processes, e.g. slowly decomposed Soil Organic Matters. 
+
+Then run CASE from 1850-2014 or so (ending time upon forcing data), called **Transient run**, under dynamical land uses and land changes, rising CO2, warming, aersols (including N deposition), etc. 
+
+If forcing and/or other land property dynamics available from Scenario model and analysis, then run Cases as **'scenario run'.**
+
+**NOTE**: The whole runs are continuous, even under different forcings/properties. It implies that later run stage is using **RESTART** state files, generated from pre-stage.
+    
+
+### (2) General Steps (from beginning to end)
+
+#### I. PORTING model (OPTIONAL)
+**OPTIONAL** if model has already ported into a machine. And model is in that machine. OTHERWISE, do following to get model from repository:
+
+`git clone https://github.com/E3SM-Project/E3SM.git ./E3SM`
+
+`cd E3SM`
+
+`git submodule init`
+
+`git submodule update`
+
+
+CHECK $E3SM_ROOT/cime_config/config_machines.xml, for supported machines.
+CHECK $E3SM_ROOT/cime_config/config_compilers.xml, for supported compilers in specified machines.
+
+**IF NOT there**, have to port model by users. What to do IS to set up machine environments (linux OS usually), compilers, data directory, computing environments and resources, and so on. JUST follow already-ported machines/compilers similar to user's. 
+
+**TIPS**: Beside general LINUX OS and default tools/utilities, what shall be included for E3SM: Python, bash shell, csh shell, perl5 (with **libxml2** support), cmake. ADDITIONALLY must have: c/c++/fortran compilers (threading support preferred), mpich/openmpi (optional but preferred), netcdf (netcdf4 parallel preferred), BLAS/LAPACK. 
+
+**VERY CRITICAL**: compiers, mpi, and netcdf, all MUST be built **consistently** (compatibly)! This is specially critical to multiple versions of softwares/tools in a cluster or supper computer, even a laptop/desktop with multiple compilers in various directories (including such as anacoda python env.).
+
+#### II. CREATE a case (example, offline ELM compset: ICB1850CNPRDCTCBC, user-provided 1PT data)
+
+`cd $E3SM_ROOT/cime/scripts`
+
+`./create_newcase --case $CASE_ROOT/TestELM_ICB1850CNPRDCTCBC --mach $MACHINE_NAME --compset ICB1850CNPRDCTCBC --res ELM_USRDAT --mpilib $MPINAME --walltime 6:00:00 --handle-preexisting-dirs u --compiler $COMPILER_NAME`
+
+NOTE: $XXXXX are your choices, but must be existing in your system and defined in both 'cime_config/machines/config_machines.xml', and, 'config_compilers.xml'
+
+#### III. SET UP & CONFIGURE case
+
+
+#### IV. BUILD model
+
+
+#### V. RUN model
+
+**TIP**: Create, Setup, Configure, Build, and Run multi-stage offline ELM in **ONE SINGLE STEP**, using [OLMT](https://github.com/dmricciuto/OLMT.git)
+
+### (3) _Customize_ inputs and outputs
+
+ 
+### (4) _Customize_ model running
+
 
 ## ELM How-To
 [A General Guide on Mac OS](https://github.com/fmyuan/E3SM/wiki/ALM-on-Mac-OSX:-environments,-building,-and-running) 
