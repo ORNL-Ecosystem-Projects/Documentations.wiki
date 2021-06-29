@@ -63,22 +63,71 @@ CHECK $E3SM_ROOT/cime_config/config_compilers.xml, for supported compilers in sp
 
 `./create_newcase --case $CASE_ROOT/TestELM_ICB1850CNPRDCTCBC --mach $MACHINE_NAME --compset ICB1850CNPRDCTCBC --res ELM_USRDAT --mpilib $MPINAME --walltime 6:00:00 --handle-preexisting-dirs u --compiler $COMPILER_NAME`
 
-NOTE: $XXXXX are your choices, but must be existing in your system and defined in both 'cime_config/machines/config_machines.xml', and, 'config_compilers.xml'
+**NOTE:** $XXXXX are your choices, but must be existing in your system and defined in both 'cime_config/machines/config_machines.xml', and, 'config_compilers.xml'. And also, all other default settings are pre-defined in those 2 *.xml files, and **OPTIONALLY** 2 or 3 more *.xml, 'config_pio.xml', 'config_batch.xml', 'config_workflow.xml', relevant to parallel I/O and/or computing resources. 
 
-#### III. SET UP & CONFIGURE case
+This command would create **3 directories**, **CASE_DIRECTORY** (e.g. here $CASE_ROOT/TestELM_ICB1850CNPRDCTCBC), **CASE_BUILD_DIRECTORY**, **CASE_RUN_DIRECTORY**, the latter 2 of which are usually under: $RUN_ROOT/$CASE_NAME/bld, $RUN_ROOT/$CASE_NAME/run, for e3sm.exe building and running.
+
+**TIPS:** Under cime/scripts, there are 2 more 'create_*' and 2 'query_*' python scripts, try run as following to know how to use it, e.g.
+
+`./create_newcase --help` 
 
 
-#### IV. BUILD model
+
+#### III. SET UP case
+GO to $CASE_DIRECTORY:
+
+`cd $CASE_ROOT/TestELM_ICB1850CNPRDCTCBC`
+
+SET UP case, by editing a few *.xml files: 'env_case.xml', 'env_build.xml', 'env_run.xml', and optionally 'env_mach_specific.xml', 'env_mach_pes.xml', and then,
+
+`./case_setup`
+
+IF ANY ERROR, try to edit those *.xml files to configure case as in IV.
+
+#### IV. CONFIGURE case
+Using any xml editor to edit configurations, OR, try run
+
+`./xmlchange $SETTING_ID=VAL` or `./xmlchange --id $SETTING_ID --val VAL`
+
+$SETTING_ID is any variable ID to set in *.xml. THERE ARE a few ID to change in the case created here, for examples,
+
+**PIO_VERSION** ('env_build.xml'), **ELM_USRDAT_NAME, ELM_ACCELERATED_SPINUP, ELM_FORCE_COLDSTART, PIO_TYPENAME,** ... ('env_run.xml')
 
 
-#### V. RUN model
+There are 2 or 3 'user_nl_*' files, which can be edited to over-ride settings in those *.xml files.
+
+
+#### V. BUILD model
+OPTIONALLY, edit 'env_mach_specific.xml' for system compilers/env. settings, and 'Macro.cmake' or 'Macro.make' for building cmake/make options. THEN
+
+`./case.build`
+
+The model building logs would be in $CADE_BUILD_DIRECTORY. If ANY ERROR, please check those logs.
+
+
+#### VI. RUN model
+FOR RUNNING a case, editing 'env_run.xml' for the following settings:
+
+**STOP_N, STOP_OPITONS, REST_N, REST_OPTIONS**, for running time period (length and unit), and frequency of restart file output.
+
+THEN,
+
+`./case.submit`
+
+AND, results would be in $CASE_RUN_DIRECTORY, with logs files.
+
+FOR any reason, model pauses or breaks, e.g. due to time limit, user need to resume the model run, by editing 'env_run.xml' as,
+
+`./xmlchange CONTINUE_RUN=TRUE`
+
+and,
+
+`./case.submit`
+
+
 
 **TIP**: Create, Setup, Configure, Build, and Run multi-stage offline ELM in **ONE SINGLE STEP**, using [OLMT](https://github.com/dmricciuto/OLMT.git)
 
-### (3) _Customize_ inputs and outputs
-
- 
-### (4) _Customize_ model running
 
 
 ## ELM How-To
