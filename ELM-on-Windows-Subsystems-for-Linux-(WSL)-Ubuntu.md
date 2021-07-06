@@ -1,13 +1,136 @@
 # **A GUIDE to Prepare WSL/Ubuntu For ELM**
 
-## WSL/Ubuntu on Windows OS
+## **I.** WSL/Ubuntu on Windows OS
+
+### **1.** _Turning On (Enabling) WSL of Windows OS_
+
+See [WSL installing docs](https://docs.microsoft.com/en-us/windows/wsl/install-win10#manual-installation-steps)
+
+With WINDOWS 10 and above, WSL is bundled with OS, BUT not active. DO following to activate it (note: requiring Admin authority).
+
+Open **PowerShell**, then type command:
+`dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart`
+
+WSL (version 1) will be ready to use after **RESTART**. It's suggested, but optional, to update it to WSL2:
+
+Again, open **PowerShell**, if not yet, type command:
+`dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart`
+
+The **RESTART** machine to complete WSL installation and update to WSL2.
 
 
-## Compilers under WSL/Ubuntu for ELM
+### **2.** _Ubuntu within WSL_
+
+#### (a) Download and Install Ubuntu App for WSL
+ 
+Now, it's time to download one of WSL supported LINUX Kernel Packages. SEE[WSL linux kernel](https://docs.microsoft.com/en-us/windows/wsl/install-win10#step-4---download-the-linux-kernel-update-package)
+
+Here it's an example of Ubuntu 20.4 for WSL, for AMD64 machine. [Ubuntu for WSL in AMD64](https://wslstorestorage.blob.core.windows.net/wslblob/wsl_update_x64.msi)
+
+Right click the downloaded package to run it to install (as Admin). 
+
+#### (b) Update/Upgrade Ubuntu, as needed
+NOW click Ubuntu in your Windows applications menus (You may pin it into taskbar so that next time open it by clicking its logo from Taskbar).
+
+THEN you are entering Ubuntu linux terminals. 
+
+IF this is the first time to enter it, you will be asked to setup a user account, power user having SUDO authority with password setting now. 
+
+Also it's suggested to upgrade/update Ubuntu, with sudo, when first time entering it.
+
+First, you may want to see a list of utilities/tools upgradable:
+
+`sudo apt list --upgradable`
+
+Or,
+
+`sudo apt update`
+
+Then, type command to upgrade/update them:
+
+`sudo apt upgrade`
+
+**NOTE:** this command also will update all later-installed packages if running again.
+
+## **II.** Compilers under WSL/Ubuntu for ELM
+Ubuntu default packages usually don't include compilers. Here is how to get GNU Compilers, usually of the most recent version, from Ubuntu update servers.
+
+### **1.** _GNU compilers(gcc, g++, gfortran, gcov, cpp, etc.)_
+
+`sudo apt-get install gcc`
+
+This will install GNU C/C++ compilers (gcc, g++), default version, into `/usr/bin/`.
+
+`sudo apt-get install gfortran`
+
+This will install GNU Fortran compiler (gfortran) into `/usr/bin`.
+
+### **2.** _MPI Wrappers for gcc_
+ELM can be built/run in non-mpi modes, so MPI wrappers for gcc compilers are OPTIONAL. BUT usually local laptop/desktop system for ELM is a basical system for ELM development for further work in HPC, it's strongly to have MPI wrappers and running environments. 
+
+MPI wrapper, such as MPICH, can be installed as following:
+
+`sudo apt-get install mpich`
+
+Again, this will install MPICH, of recent version, into `/usr/bin`, usually with gcc/g++/gfortran just installed above. 
 
 
-## Tools/Software Packages required for ELM
+## **III.** Tools/Software Packages required for ELM
+
+### **1.** Libraries required for ELM
+
+These include: BLAS/LAPACK, and, Netcdf-c/-fortran (which depending upon HDF5 if installing parallel netcdf, i.e. netcdf4.)
+
+#### (a) _BLAS/LAPACK libraries_
+There are many options to get/install BLAS/LAPACK libraries. The following is from GSL (GNU Scientific Library).
+
+`sudo apt-get install libblas-dev libatlas-dev liblapack-dev`
+
+These libraries will be installed into `/usr/lib/x86_64-linux-gnu/`. **NOTE**: Most libraries with applications installed above could be found in this directory, in case that code building/linking cannot find needed libraries.
+
+#### (b) _HDF5/Netcdf4 libraries_
+
+Ubuntu provides hdf5/netcdf4 full packages. BUT what ELM needed is **parallel version**, i.e. **built by MPI wrappers just installed above**. _THIS is critical to ELM building and running on any system_. 
+
+* ZLIB is required for HDF5. However, the system zlib is sort of missing 'zlib.h' headers. So update it as following:
+
+`sudo apt-gent install libzlib1g-dev`
+
+NOTE that package name is '...1g-...' (**number 1** NOT **letter l**)
 
 
-## Example to Setup/Configure/Build/Run ELM on WSL/Ubuntu
+* For HDF5 downloading and building:
+
+`wget https://support.hdfgroup.org/ftp/HDF5/releases/hdf5-1.10/hdf5-1.10.7/src/hdf5-1.10.7.tar.gz --no-check-certificate`
+
+`tar -xf hdf5-1.10.7.tar.gz`
+
+`cd hdf5-1.10.7`
+
+`CC=mpicc CXX=mpicxx FC=mpif90 ./configure --prefix=/usr/local/hdf5-1.10-parallel --enable-fortran`
+
+If configuring above shows no error, then build/check/install as following:
+
+`make all`
+
+`make check`
+
+This 'check' may not pass for some parallel testing. It shall be OK. If checking stops due to this, run `make check -i`, ignoring those failures.
+
+`sudo make install`
+
+The final step of installing will install it into `/usr/local/hdf5-1.10-parallel`
+
+* Edit `~/.bashrc` to append HDF5 path and library, like following:
+`export HDF5_PATH=/usr/local/hdf5-1.10-parallel`
+
+`export PATH=$HDF5_PATH/bin:$PATH
+
+
+### **2.** Tools/Packages required for setting-up, configuring, and/or running ELM
+
+
+
+
+## **IV.** Example Steps to Setup/Configure/Build/Run ELM on WSL/Ubuntu
 
