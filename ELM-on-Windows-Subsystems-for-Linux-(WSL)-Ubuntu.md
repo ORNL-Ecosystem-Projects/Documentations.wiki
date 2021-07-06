@@ -25,7 +25,7 @@ The **RESTART** machine to complete WSL installation and update to WSL2.
  
 Now, it's time to download one of WSL supported LINUX Kernel Packages. SEE[WSL linux kernel](https://docs.microsoft.com/en-us/windows/wsl/install-win10#step-4---download-the-linux-kernel-update-package)
 
-Here it's an example of Ubuntu 20.4 for WSL, for AMD64 machine. [Ubuntu for WSL in AMD64](https://wslstorestorage.blob.core.windows.net/wslblob/wsl_update_x64.msi)
+Here it's an example of Ubuntu 20.4 for WSL. [Ubuntu for WSL](https://wslstorestorage.blob.core.windows.net/wslblob/wsl_update_x64.msi)
 
 Right click the downloaded package to run it to install (as Admin). 
 
@@ -84,7 +84,7 @@ These include: BLAS/LAPACK, and, Netcdf-c/-fortran (which depending upon HDF5 if
 #### (a) _BLAS/LAPACK libraries_
 There are many options to get/install BLAS/LAPACK libraries. The following is from GSL (GNU Scientific Library).
 
-`sudo apt-get install libblas-dev libatlas-dev liblapack-dev`
+`sudo apt-get install libblas-dev liblapack-dev`
 
 These libraries will be installed into `/usr/lib/x86_64-linux-gnu/`. **NOTE**: Most libraries with applications installed above could be found in this directory, in case that code building/linking cannot find needed libraries.
 
