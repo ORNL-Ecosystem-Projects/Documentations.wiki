@@ -99,7 +99,7 @@ Ubuntu provides hdf5/netcdf4 full packages. BUT what ELM needed is **parallel ve
 NOTE that package name is '...1g-...' (**number 1** NOT **letter l**)
 
 
-* For HDF5 downloading and building:
+* HDF5 downloading and building:
 
 `wget https://support.hdfgroup.org/ftp/HDF5/releases/hdf5-1.10/hdf5-1.10.7/src/hdf5-1.10.7.tar.gz --no-check-certificate`
 
@@ -119,12 +119,18 @@ This 'check' may not pass for some parallel testing. It shall be OK. If checking
 
 `sudo make install`
 
-The final step of installing will install it into `/usr/local/hdf5-1.10-parallel`
+The final step of installing will install it into `/usr/local/hdf5-1.10-parallel`. For easy use of hdf5 commands and libraries, **edit `~/.bashrc`** to append HDF5 path and library, like following:
 
-* Edit `~/.bashrc` to append HDF5 path and library, like following:
 `export HDF5_PATH=/usr/local/hdf5-1.10-parallel`
 
-`export PATH=$HDF5_PATH/bin:$PATH
+`export PATH=$HDF5_PATH/bin:$PATH`
+
+`export LD_LIBRARY_PATH=$HDF5_PATH/lib:$LD_LIBRARY_PATH`
+
+**TO allow** this modification effective immediately, run command: `source ~/.bashrc`
+
+* Netcdf4-C library (and utilities) downloading and building
+
 
 
 ### **2.** Tools/Packages required for setting-up, configuring, and/or running ELM
