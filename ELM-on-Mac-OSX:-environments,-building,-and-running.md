@@ -1,5 +1,4 @@
-# ALM on Mac: Environments, Building, and Running
-
+# E3SM Land Model (ELM) on MacOS/Linux: Environments, Building, and Running
 **** NOTE: Users will have to install their own **GCC compilers, MPICH(or OPENMPI)**(https://github.com/fmyuan/E3SM/wiki/GCC-Installation-on-Mac), and **HDF5 and NETCDF**(https://github.com/fmyuan/E3SM/wiki/HDF5-and-NETCDF4-Installation-on-Mac), etc.  AND manually modify relevant directories below. ****
 
 ## I. Environments
@@ -35,14 +34,14 @@ GMAKE is needed as following, but can use 'make' alternatively:
 /usr/local/hdf5-1.8.16-mpich32-gcc53
 ```
 
-### I-3. ACME codes & Input data
+### I-3. ELM codes & Input data
 
 ```
-$HOME/mygitlab/alm-inferace
+$HOME/mygithub/E3SM
 ```
 This is fully-cloned from this site. The code almost same as that on github.com, but with modification for working on mac. So normally go to this model directory to create a new case, with ***'-mach mymac '*** option (see below).
 
-#### ACME machine files for mac (DEMO)
+#### E3SM machine files for mac (DEMO)
 
 Adding the following into ```config_machines.xml```
 ```
