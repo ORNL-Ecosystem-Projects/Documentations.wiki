@@ -2,6 +2,16 @@
 
 ## ELM Briefing
 
+**__A short description to ELM on a machine.__** 
+
+* For **MacOS/Linux**, see [compilers](https://github.com/fmyuan/E3SM/wiki/GCC-Installation-on-Mac) , [Libraries](https://github.com/fmyuan/E3SM/wiki/HDF5-and-NETCDF4-Installation-on-Mac), [ELM on macOS/linux](https://github.com/fmyuan/E3SM/wiki/ELM-on-Mac-OSX:-environments,-building,-and-running)
+
+* For **Windows/WSL**, see
+
+* For a cluster of ORNL, **cades**, see [ELM on cades](https://github.com/fmyuan/E3SM/wiki/ELM-on-cades,-or-condo:-environments,-building,-and-running)
+
+* Example Cases: [CASE I](https://github.com/fmyuan/E3SM/wiki/ELM-Example-Case-I.-Point-Mode), [CASE II](https://github.com/fmyuan/E3SM/wiki/ELM-Example-Case-II.-Point-Mode-with-Coupler-Bypass-option-(CPL_BYPASS)---'site'), [CASE III](https://github.com/fmyuan/E3SM/wiki/ELM-Example-Case-III.-Point-Mode-with-Coupler-Bypass-option-(CPL_BYPASS)---'gswp3')
+
 ### (1) _Codes_, _Inputdata_, and _Scripts_ for configuring, building, and running.
 
 #### _Model Codes_ (really mathematical algorithms)
@@ -53,7 +63,7 @@ CHECK $E3SM_ROOT/cime_config/config_compilers.xml, for supported compilers in sp
 
 **IF NOT there**, have to port model by users. What to do IS to set up machine environments (linux OS usually), compilers, data directory, computing environments and resources, and so on. JUST follow already-ported machines/compilers similar to user's. 
 
-**TIPS**: Beside general LINUX OS and default tools/utilities, what shall be included for E3SM: Python, bash shell, csh shell, perl5 (with **libxml2** support), cmake. ADDITIONALLY must have: c/c++/fortran compilers (threading support preferred), mpich/openmpi (optional but preferred), netcdf (netcdf4 parallel preferred), BLAS/LAPACK. 
+**TIPS**: Beside general LINUX OS and default tools/utilities, what shall be included for E3SM: Python, bash shell, csh shell, perl5 (with module **XML::LibXML**, depending on **libxml2** and *xmllint*), cmake. ADDITIONALLY must have: c/c++/fortran compilers (threading support preferred), mpich/openmpi (optional but preferred), netcdf (netcdf4 parallel preferred), BLAS/LAPACK. 
 
 **VERY CRITICAL**: compiers, mpi, and netcdf, all MUST be built **consistently** (compatibly)! This is specially critical to multiple versions of softwares/tools in a cluster or supper computer, even a laptop/desktop with multiple compilers in various directories (including such as anacoda python env.).
 
