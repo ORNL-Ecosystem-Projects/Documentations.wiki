@@ -113,10 +113,10 @@ Ubuntu provides hdf5/netcdf4 full packages. BUT what ELM needed is **parallel ve
 * ZLIB is required for HDF5. However, the system zlib is sort of missing 'zlib.h' headers. So update it as following:
 
 ```
-sudo apt-gent install libzlib1g-dev
+sudo apt-get install libzlib1g-dev
 ```
 
-NOTE that package name is '...1g-...' (**number 1** NOT **letter l**)
+NOTE that package name is '...1g-...' (before letter **g** is **number 1** NOT **letter l**)
 
 
 * HDF5 downloading and building:
