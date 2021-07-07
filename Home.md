@@ -6,7 +6,7 @@
 
 * For **MacOS/Linux**, see [compilers](https://github.com/fmyuan/E3SM/wiki/GCC-Installation-on-Mac) , [Libraries](https://github.com/fmyuan/E3SM/wiki/HDF5-and-NETCDF4-Installation-on-Mac), [ELM on macOS/linux](https://github.com/fmyuan/E3SM/wiki/ELM-on-Mac-OSX:-environments,-building,-and-running)
 
-* For **Windows/WSL**, see
+* For **Windows/WSL**, see [ELM on WSL/Ubuntu](https://github.com/fmyuan/E3SM/wiki/ELM-on-Windows-Subsystems-for-Linux-(WSL)-Ubuntu)
 
 * For a cluster of ORNL, **cades**, see [ELM on cades](https://github.com/fmyuan/E3SM/wiki/ELM-on-cades,-or-condo:-environments,-building,-and-running)
 
