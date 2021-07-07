@@ -44,15 +44,21 @@ Also it's suggested to upgrade/update Ubuntu, with sudo, when first time enterin
 
 First, you may want to see a list of utilities/tools upgradable:
 
-`sudo apt list --upgradable`
+```
+sudo apt list --upgradable
+```
 
 Or,
 
-`sudo apt update`
+```
+sudo apt update
+```
 
 Then, type command to upgrade/update them:
 
-`sudo apt upgrade`
+```
+sudo apt upgrade
+```
 
 **NOTE:** this command also will update all later-installed packages if running again.
 
@@ -61,11 +67,15 @@ Ubuntu default packages usually don't include compilers. Here is how to get GNU 
 
 ### **1.** _GNU compilers(gcc, g++, gfortran, gcov, cpp, etc.)_
 
-`sudo apt-get install gcc`
+```
+sudo apt-get install gcc
+```
 
 This will install GNU C/C++ compilers (gcc, g++), default version, into `/usr/bin/`.
 
-`sudo apt-get install gfortran`
+```
+sudo apt-get install gfortran
+```
 
 This will install GNU Fortran compiler (gfortran) into `/usr/bin`.
 
@@ -74,7 +84,9 @@ ELM can be built/run in non-mpi modes, so MPI wrappers for gcc compilers are OPT
 
 MPI wrapper, such as MPICH, can be installed as following:
 
-`sudo apt-get install mpich`
+```
+sudo apt-get install mpich
+```
 
 Again, this will install MPICH, of recent version, into `/usr/bin`, usually with gcc/g++/gfortran just installed above. 
 
@@ -88,7 +100,9 @@ These include: BLAS/LAPACK, and, Netcdf-c/-fortran (which depending upon HDF5 if
 #### (a) _BLAS/LAPACK libraries_
 There are many options to get/install BLAS/LAPACK libraries. The following is from GSL (GNU Scientific Library).
 
-`sudo apt-get install libblas-dev liblapack-dev`
+```
+sudo apt-get install libblas-dev liblapack-dev
+```
 
 These libraries will be installed into `/usr/lib/x86_64-linux-gnu/`. **NOTE**: Most libraries with applications installed above could be found in this directory, in case that code building/linking cannot find needed libraries.
 
@@ -98,70 +112,84 @@ Ubuntu provides hdf5/netcdf4 full packages. BUT what ELM needed is **parallel ve
 
 * ZLIB is required for HDF5. However, the system zlib is sort of missing 'zlib.h' headers. So update it as following:
 
-`sudo apt-gent install libzlib1g-dev`
+```
+sudo apt-gent install libzlib1g-dev
+```
 
 NOTE that package name is '...1g-...' (**number 1** NOT **letter l**)
 
 
 * HDF5 downloading and building:
 
-`wget https://support.hdfgroup.org/ftp/HDF5/releases/hdf5-1.10/hdf5-1.10.7/src/hdf5-1.10.7.tar.gz --no-check-certificate`
+```
+wget https://support.hdfgroup.org/ftp/HDF5/releases/hdf5-1.10/hdf5-1.10.7/src/hdf5-1.10.7.tar.gz --no-check-certificate
+```
 
 **NOTE:** IF `wget` not installed, try to install it: `sudo apt-get install wget`
 
-`tar -xf hdf5-1.10.7.tar.gz`
+```
+tar -xf hdf5-1.10.7.tar.gz
 
-`cd hdf5-1.10.7`
+cd hdf5-1.10.7
 
-`CC=mpicc FC=mpif90 CPPFLAGS='-Dgfortran -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64' ./configure --prefix=/usr/local/hdf5-1.10-parallel --enable-parallel --enable-fortran`
+CC=mpicc FC=mpif90 CPPFLAGS='-Dgfortran -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64' ./configure --prefix=/usr/local/hdf5-1.10-parallel --enable-parallel --enable-fortran
+```
 
 **NOTE:** For `configure` command to work, likely need to install GNU `m4`, like: `sudo apt-get install m4`
 
 If configuring above shows no error, then build/check/install as following:
 
-`make all`
-
-`make check`
+```
+make all
+make check
+```
 
 This 'check' may not pass for some parallel testing. It shall be OK. If checking stops due to this, run `make check -i`, ignoring those failures.
 
-`sudo make install`
+```
+sudo make install
+```
 
 This final step will install it into `/usr/local/hdf5-1.10-parallel`. For easy use of hdf5 commands and libraries, **edit `~/.bashrc`** to append HDF5 path and library, like following:
 
-`export HDF5_PATH=/usr/local/hdf5-1.10-parallel`
-
-`export PATH=$HDF5_PATH/bin:$PATH`
-
-`export LD_LIBRARY_PATH=$HDF5_PATH/lib:$LD_LIBRARY_PATH`
+```
+export HDF5_PATH=/usr/local/hdf5-1.10-parallel
+export PATH=$HDF5_PATH/bin:$PATH
+export LD_LIBRARY_PATH=$HDF5_PATH/lib:$LD_LIBRARY_PATH
+```
 
 **TO allow** this modification effective immediately, run command: `source ~/.bashrc`
 
 * Netcdf4-C library (and utilities) downloading and building
 
-`wget https://github.com/Unidata/netcdf-c/archieve/refs/tags/v4.8.0.tar.gz`
+```
+wget https://github.com/Unidata/netcdf-c/archieve/refs/tags/v4.8.0.tar.gz
 
-`tar -xf v4.8.0.tar.gz`
+tar -xf v4.8.0.tar.gz
 
-`cd netcdf-c-4.8.0`  NOTE: this directory name is upon what the untar command above produced.
+cd netcdf-c-4.8.0
+```
+NOTE: this directory name is upon what the untar command above produced.
 
-`CC=mpicc CPPFLAGS='-DgFortran -I/usr/local/hdf5-1.10-parallel/include' LDFLAGS='-L/usr/local/hdf5-1.10-parallel/lib' ./configure --prefix=/usr/local/netcdf-4.x-hdf5-parallel --enable-netcdf4 --enable-shared --enable-static --disable-doxygen --disable-dap`
+```
+CC=mpicc CPPFLAGS='-DgFortran -I/usr/local/hdf5-1.10-parallel/include' LDFLAGS='-L/usr/local/hdf5-1.10-parallel/lib' ./configure --prefix=/usr/local/netcdf-4.x-hdf5-parallel --enable-netcdf4 --enable-shared --enable-static --disable-doxygen --disable-dap
+```
 
 IF configuring above is successful, then run command:
 
-`make all`
-
-`make check`
-
-`sudo make install`
+```
+make all
+make check
+sudo make install
+```
 
 The installation directory is: `/usr/local/netcdf-4.x-hdf5-parallel`. ONCE again, modifying `.bashrc` to have netcdf path/lib.
 
-`export NETCDF_PATH=/usr/local/netcdf-4.x-hdf5-parallel`
-
-`export PATH=$NETCDF_PATH/bin:$PATH`
-
-`export LD_LIBRARY_PATH=$NETCDF_PATH/lib:$LD_LIBRARY_PATH`
+```
+export NETCDF_PATH=/usr/local/netcdf-4.x-hdf5-parallel
+export PATH=$NETCDF_PATH/bin:$PATH
+export LD_LIBRARY_PATH=$NETCDF_PATH/lib:$LD_LIBRARY_PATH
+```
 
 * Netcdf-4 Fortran downloading and library building
 
@@ -169,21 +197,24 @@ NOTE: Either netcdf-4 fortran or netcdf-cxx is based on netcdf-4 C library just 
 
 Downloading:
 
-`wget https://github.com/Unidata/netcdf-fortran/archive/refs/tags/v4.5.3.tar.gz`
+```
+wget https://github.com/Unidata/netcdf-fortran/archive/refs/tags/v4.5.3.tar.gz
+```
 
-`tar -xf v4.5.3.tar.gz`
-
-`cd netcdf-fortran-4.5.3`
-
-`CC=mpicc FC=mpif90 CPPFLAGS='-DgFortran -I/usr/local/netcdf-4.x-hdf5-parallel/include -I/usr/local/hdf5-1.10-parallel/include' LDFLAGS='-L/usr/local/netcdf-4.x-hdf5-parallel/include -L/usr/local/hdf5-1.10-parallel/lib' ./configure --prefix=/usr/local/netcdf-4.x-hdf5-parallel --enable-shared --enable-static`
+Building:
+```
+tar -xf v4.5.3.tar.gz
+cd netcdf-fortran-4.5.3
+CC=mpicc FC=mpif90 CPPFLAGS='-DgFortran -I/usr/local/netcdf-4.x-hdf5-parallel/include -I/usr/local/hdf5-1.10-parallel/include' LDFLAGS='-L/usr/local/netcdf-4.x-hdf5-parallel/include -L/usr/local/hdf5-1.10-parallel/lib' ./configure --prefix=/usr/local/netcdf-4.x-hdf5-parallel --enable-shared --enable-static
+```
 
 NOTE: This configuring includes netcdf-c headers and library directories. IF successful, then build/check/install:
 
-`make all`
- 
-`make check`
-
-`sudo make install`
+```
+make all 
+make check
+sudo make install
+```
 
 The netcdf-fortran library is installed into same directory as netcdf-c library. So NO need to modify .bashrc.
 
@@ -199,32 +230,36 @@ And also it will show how to obtain headers/libraries, including full path of di
 
 * **libxml2** installing:
 
-`sudo apt-get install libxml2-utils`
-
-`sudo apt-get install libxml2 libxml2-dev`
+```
+sudo apt-get install libxml2-utils
+sudo apt-get install libxml2 libxml2-dev
+```
 
 * **perl5 LibXML** installing:
 
-`sudo cpan install XML::LibXML`
+```
+sudo cpan install XML::LibXML
+```
 
-__NOTE:__ IF this is first-time using `cpan`, ubuntu will install it, if not yet within it, prior to pulling in XML::LibXML
+__NOTE:__ IF this is first-time using `cpan`, ubuntu will install it (automatically), if not yet within it, prior to pulling in XML::LibXML
 
 * **Python**
  
 Ubuntu default has already installed **Python3**. For easy installing python modules, it's better to have 'pip' installed. 
 
-`sudo apt update`
-
-`sudo apt-get install python3-pip`
+```
+sudo apt update
+sudo apt-get install python3-pip
+```
 
 
 OPTIONAL, but **numpy**, **scipy**, and **matplotlib** packages are required if using **OLMT** for ELM configuring/building/running.
 
-`sudo pip install numpy`
-
-`sudo pip install scipy`
-
-`sudo pip install matplotlib`
+```
+sudo pip install numpy
+sudo pip install scipy
+sudo pip install matplotlib
+```
 
 
 
@@ -239,6 +274,8 @@ __**NOTE**__: The following examples are using E3SM model and point-level input 
 * E3SM repository: [E3SM with porting to WSL](https://github.com/E3SM-Project/E3SM/tree/fmyuan/WSL-machine-settings)
 
 * Offline ELM point-level inputs repository: [pt-e3sm-inputdata examples](https://github.com/fmyuan/pt-e3sm-inputdata)
+
+__NOTE:__ after cloning this dataset into local, please ``tar -xf`` 3 compressed data under: ``atm/datm/NASA_LIS/``, ``lnd/clm2/firedata/``
 
 ### **CASE I.** [Point-mode ELM](https://github.com/fmyuan/E3SM/wiki/ELM-Example-Case-I.-Point-Mode)
 
