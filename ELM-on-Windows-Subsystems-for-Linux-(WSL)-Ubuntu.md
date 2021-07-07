@@ -232,6 +232,8 @@ OPTIONAL, but **numpy**, **scipy**, and **matplotlib** packages are required if 
 
 ## **IV.** Example Steps to Setup/Configure/Build/Run ELM on WSL/Ubuntu
 
+* An example $HOME/.bashrc for WSL/Ubuntu: see [bashrc for ELM on WSL](https://github.com/E3SM-Project/E3SM/blob/fmyuan/WSL-machine-settings/cime_config/machines/bashrc_wsl)
+
 __**NOTE**__: The following examples are using E3SM model and point-level input datasets:
 
 * E3SM repository: [E3SM with porting to WSL](https://github.com/E3SM-Project/E3SM/tree/fmyuan/WSL-machine-settings)
