@@ -1,15 +1,25 @@
+# **ELM Examples of Setting-up, Configuring, Building, and Running II**
+
+**__NOTE:__** 
+
+* In these examples, there are 4 __user-defined__ ENVs variables of directories: **$E3SM_INPUTDATA, $E3SM_ROOT, $PROJECT_E3SM**, for inputdata, e3sm model source codes, and root directory for cases and runs, respectively. __USERS must have created these, and cloned both data and e3sm codes.__
+
+* $E3SM_INPUTDATA is cloned repository of a few site-level full datasets to run offline ELM, from [pt-e3sm-inputdata](https://github.com/fmyuan/pt-e3sm-inputdata)
+
+* Upon user's machine, $MACH_NAME is needed for E3SM. In these examples, **'mymac'** for MacOS/linux, **'wsl'** for Windows Subsystem for Linux, OR, **'cades'** for a cluster in ORNL, may be directly used. 
+
 
 
 **HERE we manually customize E3SM Land Model to run with option of 'CPL_BYPASS' (coupler_bypass), developed by Dr. Daniel Ricciuto at ORNL. This configuration will run offline ELM about ```3 times``` faster and ```vey-slightly different``` results, although not bit-for-bit**
 
-## ++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+## ++++++++++++++++++++++++++++++++++++++++++++
 
 *There are 4-5 forms of this configuration, upon what meteorological dataset to drive the land model. We will demonstrate 1 of them as following: ```(1) 'site' - user-provided point metdata ```*, which is CPL_BYPASS version of **ELM Example Case I. Point Mode**
 
 
-## ++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+## ++++++++++++++++++++++++++++++++++++++++++++
 
-## II. CASE 1: single-point user-defined ```satm-elm``` (CPL_BYPASS metdata_type of ```'site'```).
+## **CASE II**: single-point user-defined ```satm-elm``` (CPL_BYPASS metdata_type of ```'site'```).
 
 
 * **STEP 1. Create a PTCLM case, with ```--compset ICBxxxx```**
