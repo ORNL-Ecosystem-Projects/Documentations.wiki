@@ -1,4 +1,4 @@
-# ELM Model Customizing (1) CPL_BYPASS
+# ELM Model Customizing: CPL_BYPASS, 
 
 **HERE we customize E3SM Land Model to run with option of 'CPL_BYPASS' (coupler_bypass), developed by Dr. Daniel Ricciuto at ORNL. This configuration will run offline ELM about ```3 times``` faster and ```vey-slightly different``` results, although not bit-for-bit**
 
