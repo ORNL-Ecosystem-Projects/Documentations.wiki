@@ -9,14 +9,18 @@ See [WSL installing docs](https://docs.microsoft.com/en-us/windows/wsl/install-w
 With WINDOWS 10 and above, WSL is bundled with OS, BUT not active. DO following to activate it (note: requiring Admin authority).
 
 Open **PowerShell**, then type command:
-`dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart`
+```
+dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart
+```
 
 WSL (version 1) will be ready to use after **RESTART**. It's suggested, but optional, to update it to WSL2:
 
 Again, open **PowerShell**, if not yet, type command:
-`dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart`
+```
+dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart
+```
 
-The **RESTART** machine to complete WSL installation and update to WSL2.
+Then, **RESTART** machine to complete WSL installation and update to WSL2.
 
 
 ### **2.** _Ubuntu within WSL_
@@ -34,7 +38,7 @@ NOW click Ubuntu in your Windows applications menus (You may pin it into taskbar
 
 THEN you are entering Ubuntu linux terminals. 
 
-IF this is the first time to enter it, you will be asked to setup a user account, power user having SUDO authority with password setting now. 
+IF this is the first time to enter it, you will be asked to setup a user account as power user having SUDO authority with password setting now. 
 
 Also it's suggested to upgrade/update Ubuntu, with sudo, when first time entering it.
 
@@ -228,3 +232,18 @@ OPTIONAL, but **numpy**, **scipy**, and **matplotlib** packages are required if 
 
 ## **IV.** Example Steps to Setup/Configure/Build/Run ELM on WSL/Ubuntu
 
+__**NOTE**__: The following examples are using E3SM model and point-level input datasets:
+
+* E3SM repository: [E3SM with porting to WSL](https://github.com/E3SM-Project/E3SM/tree/fmyuan/WSL-machine-settings)
+
+* Offline ELM point-level inputs repository: [pt-e3sm-inputdata examples](https://github.com/fmyuan/pt-e3sm-inputdata)
+
+### **CASE I.** [Point-mode ELM](https://github.com/fmyuan/E3SM/wiki/ELM-Example-Case-I.-Point-Mode)
+
+### **CASE II.** [CPL_BYPASS (site) Point-mode ELM](https://github.com/fmyuan/E3SM/wiki/ELM-Example-Case-II.-Point-Mode-with-Coupler-Bypass-option-(CPL_BYPASS)---'site')
+
+### **CASE III.** [CPL_BYPASS (gswp3) Point-mode ELM](https://github.com/fmyuan/E3SM/wiki/ELM-Example-Case-III.-Point-Mode-with-Coupler-Bypass-option-(CPL_BYPASS)---'gswp3')
+
+### **CASE IV.** One-step OLMT configuring/building/running ELM of full 3-stage run.
+
+ 
