@@ -27,7 +27,7 @@ Now, it's time to download one of WSL supported LINUX Kernel Packages. SEE[WSL l
 
 Here it's an example of Ubuntu 20.4 for WSL. [Ubuntu for WSL](https://wslstorestorage.blob.core.windows.net/wslblob/wsl_update_x64.msi)
 
-Right click the downloaded package to run it to install (as Admin). 
+Right click the downloaded package to run it to install (as an Admin). 
 
 #### (b) Update/Upgrade Ubuntu, as needed
 NOW click Ubuntu in your Windows applications menus (You may pin it into taskbar so that next time open it by clicking its logo from Taskbar).
@@ -189,10 +189,39 @@ The netcdf-fortran library is installed into same directory as netcdf-c library.
 
 And also it will show how to obtain headers/libraries, including full path of directories, for either netcdf-c or netcdf-fortran, using `nc-config` or `nf-config`
 
+### **2.** Tools/Packages Required for Setting-up, Configuring, and/or Running ELM
+
+**ELM Configuring/Building/Running** are using shell scripts, python, and specifically perl(5) scripts. One special module is perl5 LibXML, which depending on libxml2 and probably xmllint (included within libxml2-utils).
+
+* **libxml2** installing:
+
+`sudo apt-get install libxml2-utils`
+
+`sudo apt-get install libxml2 libxml2-dev`
+
+* **perl5 LibXML** installing:
+
+`sudo cpan install XML::LibXML`
+
+__NOTE:__ IF this is first-time using `cpan`, ubuntu will install it, if not yet within it, prior to pulling in XML::LibXML
+
+* **Python**
+ 
+Ubuntu default has already installed **Python3**. For easy installing python modules, it's better to have 'pip' installed. 
+
+`sudo apt update`
+
+`sudo apt-get install python3-pip`
 
 
+OPTIONAL, but **numpy**, **scipy**, and **matplotlib** packages are required if using **OLMT** for ELM configuring/building/running.
 
-### **2.** Tools/Packages required for setting-up, configuring, and/or running ELM
+`sudo pip install numpy`
+
+`sudo pip install scipy`
+
+`sudo pip install matplotlib`
+
 
 
 
