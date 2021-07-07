@@ -163,6 +163,31 @@ The installation directory is: `/usr/local/netcdf-4.x-hdf5-parallel`. ONCE again
 
 NOTE: Either netcdf-4 fortran or netcdf-cxx is based on netcdf-4 C library just built/installed above.
 
+Downloading:
+
+`wget https://github.com/Unidata/netcdf-fortran/archive/refs/tags/v4.5.3.tar.gz`
+
+`tar -xf v4.5.3.tar.gz`
+
+`cd netcdf-fortran-4.5.3`
+
+`CC=mpicc FC=mpif90 CPPFLAGS='-DgFortran -I/usr/local/netcdf-4.x-hdf5-parallel/include -I/usr/local/hdf5-1.10-parallel/include' LDFLAGS='-L/usr/local/netcdf-4.x-hdf5-parallel/include -L/usr/local/hdf5-1.10-parallel/lib' ./configure --prefix=/usr/local/netcdf-4.x-hdf5-parallel --enable-shared --enable-static`
+
+NOTE: This configuring includes netcdf-c headers and library directories. IF successful, then build/check/install:
+
+`make all`
+ 
+`make check`
+
+`sudo make install`
+
+The netcdf-fortran library is installed into same directory as netcdf-c library. So NO need to modify .bashrc.
+
+**TIPS:** At this point, it would show configurations of both netcdf-c and netcdf-fortran, by run command:
+
+`nc-config --all`
+
+And also it will show how to obtain headers/libraries, including full path of directories, for either netcdf-c or netcdf-fortran, using `nc-config` or `nf-config`
 
 
 
