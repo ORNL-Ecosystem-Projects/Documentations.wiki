@@ -108,7 +108,7 @@ __Macro.make__:
 
 __Macro.cmake__:
 ```
-  set(CPPDEFS "${CPPDEFS}  -DFORTRANUNDERSCORE -DNO_R16 -DCPRGNU **-CPL_BYPASS**")
+  set(CPPDEFS "${CPPDEFS}  -DFORTRANUNDERSCORE -DNO_R16 -DCPRGNU -DCPL_BYPASS")
 ```
 
 **THEN**, build the model:
