@@ -59,9 +59,49 @@ python ./site_fullrun.py \
 
 ```
 
-** NOTE**: E3SM model is from branch: https://github.com/E3SM-Project/E3SM.git, [branch for WSL](https://github.com/E3SM-Project/E3SM/tree/fmyuan/WSL-machine-settings). Additionally, with -DCPL_BYPASS in makefile, need to `git cherry-pick 60ee663282` to fix a bug.
+** NOTE**: E3SM model is from: https://github.com/E3SM-Project/E3SM.git, one of 3 branches:
+
+* [branch for WSL](https://github.com/E3SM-Project/E3SM/tree/fmyuan/WSL-machine-settings) 
+
+* [branch for MAC](https://github.com/E3SM-Project/E3SM/tree/fmyuan/mymac-machine-settings) 
+
+* [branch for ORNL CADES](https://github.com/E3SM-Project/E3SM/tree/fmyuan/ornl-cases-machine-update) 
+
+Additionally, with -DCPL_BYPASS in makefile, need to `git cherry-pick 60ee663282` to fix a bug. Otherwise, scripts will crash after `ad_spinup` (which actually successfully run).
+
 
 **HERE**: 
+
+`python ./site_fullrun.py \`  # calls OLMT python script `site_fullrun.py` ( `\` is line continue, FYI)
+
+`--site AK-K64G --sitegroup NGEEArctic --caseidprefix TestOMLT \` # setup a case for site 'AK-K64G' defined in sitegroup 'NGEEArctic' (checking how it defined in $E3SM_INPUTDATA/lnd/clm2/PTCLM/NGEEArctic_*.txt)
+ 
+`--nyears_ad_spinup 200 --nyears_final_spinup 600 --tstep 1 \` # to run ELM at accelerated_spinup stage for 200 yrs, then spinup for 600 years, and then transient (from 1985~) for 165 years (upon met. data), with timestep of 1 hour.
+
+`--machine $MACH_NAME --compiler gnu --mpilib mpich \` # machine settings: name, compiler name, mpi wrapper name.
+
+`--cpl_bypass --gswp3 \` # turning on option 'CPL_BYPASS' with met. forcing of GSWP3 (v2)
+
+`--model_root $E3SM_ROOT \` # where to find E3SM model
+
+`--caseroot $PROJECT_E3SM/cases \` # where to put case directories - will have 3 directories
+
+`--ccsm_input $E3SM_INPUTDATA \` # where to read input data, unless specified for user-defined ones.
+
+`--runroot $PROJECT_E3SM/scratch \` # where to put model build (and e3sm.exe) - will have `bld/` and `run/` under 3 directories
+
+`--spinup_vars \` # NOT output in default settings, but much less frequent and short lists of variables
+
+`--nopointdata \` # don't extract data from global datasets on-fly, rather using already prepared as following 4.
+
+`--metdir $E3SM_INPUTDATA/atm/datm7/atm_forcing.datm7.GSWP3.0.5d.v2.c180716_kougarok-Grid/cpl_bypass_full \` # CPL_BYPASS data directory
+
+`--domainfile $E3SM_INPUTDATA/share/domains/domain.clm/domain.lnd.1x1pt_kougarok-GRID_navy.nc \` # domain file (or mesh)
+
+`--surffile $E3SM_INPUTDATA/lnd/clm2/surfdata_map/surfdata_1x1pt_kougarok-GRID_simyr1850_c360x720_171002.nc \` # surface data
+
+`--landusefile $E3SM_INPUTDATA/lnd/clm2/surfdata_map/landuse.timeseries_1x1pt_kougarok-GRID_simyr1850-2015_c180423.nc` # LULC file for transient period
+
 
 *It uses point-extracted met. forcing from global half-degree datasets. 
 
