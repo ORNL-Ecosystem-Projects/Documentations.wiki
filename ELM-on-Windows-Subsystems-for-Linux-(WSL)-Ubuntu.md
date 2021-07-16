@@ -71,13 +71,19 @@ Ubuntu default packages usually don't include compilers. Here is how to get GNU 
 sudo apt-get install gcc
 ```
 
-This will install GNU C/C++ compilers (gcc, g++), default version, into `/usr/bin/`.
+This will install GNU C/C++ compilers (gcc, g++), default version, into `/usr/bin/`. __NOTE:__ ``sudo apt install gcc`` is working as well.
 
 ```
 sudo apt-get install gfortran
 ```
 
 This will install GNU Fortran compiler (gfortran) into `/usr/bin`.
+
+**IF for some reasons**, having troubles to install GNU compilers, the following installation will do all (including gnu make) together:
+```
+sudo apt update
+sudo apt install build-essential
+```
 
 ### **2.** _MPI Wrappers for gcc_
 ELM can be built/run in non-mpi modes, so MPI wrappers for gcc compilers are OPTIONAL. BUT usually local laptop/desktop system for ELM is a basical system for ELM development for further work in HPC, it's strongly to have MPI wrappers and running environments. 
@@ -89,6 +95,8 @@ sudo apt-get install mpich
 ```
 
 Again, this will install MPICH, of recent version, into `/usr/bin`, usually with gcc/g++/gfortran just installed above. 
+
+
 
 
 ## **III.** Tools/Software Packages required for ELM
@@ -132,10 +140,10 @@ tar -xf hdf5-1.10.7.tar.gz
 
 cd hdf5-1.10.7
 
-CC=mpicc FC=mpif90 CPPFLAGS='-Dgfortran -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64' ./configure --prefix=/usr/local/hdf5-1.10-parallel --enable-parallel --enable-fortran
+CC=mpicc FC=mpif90 CPPFLAGS='-DgFortran -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64' ./configure --prefix=/usr/local/hdf5-1.10-parallel --enable-parallel --enable-fortran
 ```
 
-**NOTE:** For `configure` command to work, likely need to install GNU `m4`, like: `sudo apt-get install m4`
+**NOTE:** For ``configure`` command OR following ``make all && make check``to work, likely need to install GNU `m4`, like: `sudo apt-get install m4`
 
 If configuring above shows no error, then build/check/install as following:
 
@@ -163,7 +171,7 @@ export LD_LIBRARY_PATH=$HDF5_PATH/lib:$LD_LIBRARY_PATH
 * Netcdf4-C library (and utilities) downloading and building
 
 ```
-wget https://github.com/Unidata/netcdf-c/archieve/refs/tags/v4.8.0.tar.gz
+wget https://github.com/Unidata/netcdf-c/archive/refs/tags/v4.8.0.tar.gz
 
 tar -xf v4.8.0.tar.gz
 
