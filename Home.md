@@ -10,7 +10,7 @@
 
 * For a cluster of ORNL, **cades**, see [ELM on cades](https://github.com/fmyuan/E3SM/wiki/ELM-on-cades,-or-condo:-environments,-building,-and-running)
 
-* Example Cases: [CASE I](https://github.com/fmyuan/E3SM/wiki/ELM-Example-Case-I.-Point-Mode), [CASE II](https://github.com/fmyuan/E3SM/wiki/ELM-Example-Case-II.-Point-Mode-with-Coupler-Bypass-option-(CPL_BYPASS)---'site'), [CASE III](https://github.com/fmyuan/E3SM/wiki/ELM-Example-Case-III.-Point-Mode-with-Coupler-Bypass-option-(CPL_BYPASS)---'gswp3')
+* Example Cases: [CASE I](https://github.com/fmyuan/E3SM/wiki/ELM-Example-Case-I.-Point-Mode), [CASE II](https://github.com/fmyuan/E3SM/wiki/ELM-Example-Case-II.-Point-Mode-with-Coupler-Bypass-option-(CPL_BYPASS)---'site'), [CASE III](https://github.com/fmyuan/E3SM/wiki/ELM-Example-Case-III.-Point-Mode-with-Coupler-Bypass-option-(CPL_BYPASS)---'gswp3'), [CASE IV](https://github.com/fmyuan/E3SM/wiki/ELM-Example-Case-IV.-One-Single-Step-to-Setup-Build-Run-ELM,-using-OLMT)
 
 ### (1) _Codes_, _Inputdata_, and _Scripts_ for configuring, building, and running.
 
