@@ -296,6 +296,6 @@ __NOTE:__ after cloning this dataset into local, please ``tar -xf`` 3 compressed
 
 ### **CASE III.** [CPL_BYPASS (gswp3) Point-mode ELM](https://github.com/fmyuan/E3SM/wiki/ELM-Example-Case-III.-Point-Mode-with-Coupler-Bypass-option-(CPL_BYPASS)---'gswp3')
 
-### **CASE IV.** One-step OLMT configuring/building/running ELM of full 3-stage run.
+### **CASE IV.** [One script of OLMT configuring/building/running ELM of full 3-stage run](https://github.com/fmyuan/E3SM/wiki/ELM-Example-Case-IV.-One-Single-Step-to-Setup-Build-Run-ELM,-using-OLMT)
 
  
