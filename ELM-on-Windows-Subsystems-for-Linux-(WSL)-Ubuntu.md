@@ -213,7 +213,7 @@ Building:
 ```
 tar -xf v4.5.3.tar.gz
 cd netcdf-fortran-4.5.3
-CC=mpicc FC=mpif90 CPPFLAGS='-DgFortran -I/usr/local/netcdf-4.x-hdf5-parallel/include -I/usr/local/hdf5-1.10-parallel/include' LDFLAGS='-L/usr/local/netcdf-4.x-hdf5-parallel/include -L/usr/local/hdf5-1.10-parallel/lib' ./configure --prefix=/usr/local/netcdf-4.x-hdf5-parallel --enable-shared --enable-static
+CC=mpicc FC=mpif90 CPPFLAGS='-DgFortran -I/usr/local/netcdf-4.x-hdf5-parallel/include -I/usr/local/hdf5-1.10-parallel/include' LDFLAGS='-L/usr/local/netcdf-4.x-hdf5-parallel/lib -L/usr/local/hdf5-1.10-parallel/lib' ./configure --prefix=/usr/local/netcdf-4.x-hdf5-parallel --enable-shared --enable-static
 ```
 
 NOTE: This configuring includes netcdf-c headers and library directories. IF successful, then build/check/install:
@@ -269,8 +269,13 @@ sudo pip install scipy
 sudo pip install matplotlib
 ```
 
+With OLMT, when generating point data from global datasets, it needs `nco` package:
 
+```
+sudo apt install nco
+```
 
+**CAUTIOUS**, this `nco` package with Ubuntu will install its own netcdf package in system lib directories. So be careful not to mess up with the parallel version installed above.
 
 
 ## **IV.** Example Steps to Setup/Configure/Build/Run ELM on WSL/Ubuntu
