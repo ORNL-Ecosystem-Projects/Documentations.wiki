@@ -59,6 +59,12 @@ python ./site_fullrun.py \
 
 ```
 
+**For ELM after commit[ CNP Budgetting](https://github.com/E3SM-Project/E3SM/commit/d28e8771e4d33ea5e7179eeccf2e031a9838ac8c)**, better to add the following to turn it off when using OLMT:
+
+```
+      --not_dobudgets \
+```
+
 ** NOTE**: E3SM model is from: https://github.com/E3SM-Project/E3SM.git, one of 3 branches:
 
 * [branch for WSL](https://github.com/E3SM-Project/E3SM/tree/fmyuan/WSL-machine-settings) 
@@ -67,8 +73,11 @@ python ./site_fullrun.py \
 
 * [branch for ORNL CADES](https://github.com/E3SM-Project/E3SM/tree/fmyuan/ornl-cases-machine-update) 
 
-Additionally, with -DCPL_BYPASS in makefile, need to `git cherry-pick 60ee663282` to fix a bug. Otherwise, scripts will crash after `ad_spinup` (which actually successfully run).
+Additionally, 
 
+- with -DCPL_BYPASS in makefile, need to `git cherry-pick 60ee663282` to fix a bug. Otherwise, scripts will crash after `ad_spinup` (which actually successfully run).
+
+- with `do_budgets = .true.` (i.e. CNP Budgetting option is on), need to `git cherry-pick d18a39ad66` to fix a bug.
 
 **HERE**: 
 
