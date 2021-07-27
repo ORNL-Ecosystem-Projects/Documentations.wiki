@@ -124,7 +124,7 @@ FOR RUNNING a case,
 
 **STOP_N, STOP_OPITONS, REST_N, REST_OPTIONS**, for running time period (length and unit), and frequency of restart file output.
 
-* **IF KNOW how to**, customizing outputs, by editing **'usr_nl_elm'** for:
+* **IF KNOW how to**, customizing outputs, by editing **'user_nl_elm'** for:
 
 `hist_empty_htapes`
 
@@ -157,7 +157,7 @@ and,
 
 
 
-**TIP**: Create, Setup, Configure, Build, and Run multi-stage offline ELM in **ONE SINGLE STEP**, using [OLMT](https://github.com/dmricciuto/OLMT.git)
+**TIP**: Create, Setup, Configure, Build, and Run multi-stage offline ELM in **ONE SINGLE STEP**, using [OLMT](https://github.com/dmricciuto/OLMT.git). Please check out the example: [CASE IV](https://github.com/fmyuan/E3SM/wiki/ELM-Example-Case-IV.-One-Single-Step-to-Setup-Build-Run-ELM,-using-OLMT)
 
 
 
