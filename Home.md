@@ -25,7 +25,7 @@ ELM codes are housed in $E3SM_ROOT/components/elm/src
 #### _- Input data_
 The Inputs, usually in separate directory, are huge (~12T) for E3SM, even for offline ELM. But offline ELM does actually not require all of them. For one point (grid) offline ELM, the input data is about ~800M, but usually what data required is unknown to users.
 
-Example point data (full package for a few sites): [NGEE-Arctic point ELM input](https://github.com/fmyuan/pflotran-elm-interface)https://github.com/fmyuan/pflotran-elm-interface
+Example point data (full package for a few sites): [NGEE-Arctic point ELM input] (https://github.com/fmyuan/pt-e3sm-inputdata)
 
 **THREE (3) datasets**: I) _domain_ (mesh): under share/domains/domain.clm; II) (atm.)_forcing_: under atm/datm7/; III) _land surface_ properties (inc. parameters): under lnd/clm2/, including- './paramdata/' for parameter files, './surfdata_map' for surface property files, ... 
 
