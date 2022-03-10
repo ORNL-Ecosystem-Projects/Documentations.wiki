@@ -1,6 +1,6 @@
 # ELM (ALM formerly) on CADES, OR-CONDO: environments, building, and running
 
-**UPDATED: ```2018-12-14``` for the most recent E3SM master with modified user-defined PFT**
+**UPDATED: ```2022-03-10``` for the most recent E3SM master with modified user-defined PFT**
 
 **** NOTE: this is for CCSI users. ****
 
@@ -14,58 +14,99 @@ This is for group accessible tools.
 
 Currently for PFLOTRAN, we have gcc compiler, with parallel support (OPENMPI),  built ***PETSc*** (```PETSC_DIR=/software/user_tools/current/cades-ccsi/petsc4pf/openmpi-1.10-gcc-5.3``` for version 3.8x; OR, ```PETSC_DIR=/software/user_tools/current/cades-ccsi/petsc-x/openmpi-1.10-gcc-5.3``` for version 3.9x or above).
 
-     /lustre/or-hydra/cades-ccsi/
+     /lustre/or-scratch/cades-ccsi/
 
-this is for group usable file space. Hereafter, it's referred by $CCSI_DIR. 
+this is for group usable file space. Hereafter, it's referred by $CCSI_DIR. Users shall have a folder under this. 
 
+ LOGIN node: or-slurm-login.ornl.gov
  
+i.e. access by `ssh or-slurm-login.ornl.gov`
 
 Note: ./proj-shared, ./world-shared, and ./scratch are for what they are supposed to.
 
 ###  I-2. ENV suggestions
      
-(1)  two 'bashrc' files are put in ./proj-shared/env_gnu/, or ./proj-shared/env_intel/
-
-It's suggested to copy one of them to replace your home .bashrc
+(1)  It's suggested to edit your own .bashrc, when first time login.
     
-(2)  The system has a built-in ```netcdf-hdf5parallel/4.3.3.1```, it's good to use. But, if want to have a try. we may still use that under the following directory:
+(2)  Suggested .bashrc for ELM currently as following,
 
 ```
-FOR gnu compilers:
-/software/user_tools/current/cades-ccsi/netcdf4/4.4.0/openmpi-1.10-gcc-5.3
 
-FOR intel compilers:
-/software/user_tools/current/cades-ccsi/netcdf4/4.4.0/openmpi-1.10-intel-2016.1
+# the following are with gcc-5.3.0, openmpi-1.10.3 (default)
+module purge
+module unload PE-intel
+module unload PE-pgi
+module unload PE-gnu
+module load PE-gnu/1.0
 
-FOR pgi compilers:
-/software/user_tools/current/cades-ccsi/netcdf4/4.4.0/openmpi-1.10-pgi-15.7
+module load boost
+module load cmake
+module load zlib
+
+# needs blas-lapack
+module load mkl/2018.1.163
+export BLASLAPACK_LIBDIR=/software/dev_tools/swtree/or-condo/mkl/2018.1.163/centos7.5_binary/lib
+
+# parallell-enabled hdf5 with openmpi-1.10.3/intel2016
+module load hdf5-parallel/1.8.17
+
+export HDF5_PATH=/software/dev_tools/swtree/cs400_centos7.2_pe2016-08/hdf5-parallel/1.8.17/centos7.2_gnu5.3.0
+export PATH=$HDF5_PATH/bin:$PATH
+export LD_LIBRARY_PATH=$HDF5_PATH/lib:$LD_LIBRARY_PATH
+
+# netcdf built with openmpi-1.10.3/gnu and support of hdf5 (i.e. netcdf-4)
+module load netcdf-hdf5parallel/4.3.3.1
+export NETCDF_PATH=/software/dev_tools/swtree/cs400_centos7.2_pe2016-08/netcdf-hdf5parallel/4.3.3.1/centos7.2_gnu5.3.0
+
+export PATH=$NETCDF_PATH/bin:$PATH
+export LD_LIBRARY_PATH=$NETCDF_PATH/lib:$LD_LIBRARY_PATH
+
+module load pnetcdf
+export PNETCDF_PATH=/software/dev_tools/swtree/cs400_centos7.2_pe2016-08/pnetcdf/1.9.0/centos7.2_gnu5.3.0
+export PATH=$PNETCDF_PATH/bin:$PATH
+ export ELM_PFLOTRAN_SOURCE_DIR=$CLM_PFLOTRAN_SOURCE_DIR
+export PETSC_PATH=$PETSC_DIR
+export LD_LIBRARY_PATH=$PETSC_PATH/lib:$LD_LIBRARY_PATH
+
+module load perl
+
+#nco
+#module load nco/4.6.9 # this system version has issues with ncap
+export UDUNITS2_PATH=$CCSI_USERTOOLS/udunits2
+export PATH=$UDUNITS2_PATH/bin:$PATH
+export GSL_ROOT=$CCSI_USERTOOLS/nco/gsl
+export PATH=$GSL_ROOT/bin:$PATH
+export ANTLR_ROOT=$CCSI_USERTOOLS/nco/antlr
+export PATH=$ANTLR_ROOT/bin:$PATH
+export NCOPATH=$CCSI_USERTOOLS/nco/nco-4.7.9
+export PATH=$NCOPATH/bin:$PATH
+
+# ncl
+module load ncl
+ 
+module rm python
+module load python/3.6.3
+
+# user-installed python packages (.local/lib/python3.6/site-packages/)
+export PY_USER_PATH=~/.local/lib/python3.6/site-packages
+export PYTHONPATH=$PY_USER_PATH:$PYTHONPATH
 
 ```
 
 ### I-3. E3SM codes & Input data
 
-#### for NGEE-Arctic project
-```
-$CCSI_DIR/proj-shared/models/ACME
-```
-This is fully-forked repository, https://github.com/fmyuan/E3SM, of [```trunk E3SM```](https://github.com/E3SM-Project/E3SM)
-
-#### for CMDV project
-
-```
-$CCSI_DIR/proj-shared/models/e3sm/
-```
-This is a [```**Branched copy of master commit 4df907a on Dec. 6, 2018**```](https://github.com/E3SM-Project/E3SM/tree/4df907a386ebbe337a58f4decd2bb08078ee05ea), BUT with neccsary modification for working on CADES and tailored for NGEE-Arctic Project, especially for coupling ELM and PFLOTRAN. So normally go to this model directory to create a new case, with ***'-mach cades'*** option (see below). The branch is named as [```fmyuan/lnd/elm-userpft_v2```](https://github.com/E3SM-Project/E3SM/tree/fmyuan/lnd/elm-userpft_v2)
+#### for CADES machine settings 
+There is specific branch for our system, https://github.com/E3SM-Project/E3SM.git, branch ```fmyuan/ornl-cades-machine-update``` [```trunk E3SM```](https://github.com/E3SM-Project/E3SM)
 
 #### E3SM input data on CADES
 ```
-$CCSI_DIR/proj-shared/project_acme/ACME-inputdata/
+$CCSI_DIR/proj-shared/project_acme/e3sm-inputdata/
 ```
-We try to keep a minimal but full copy of ACME inputdata in this folder, because most CCSI users don't have access right to ACME data repository. 
+We try to keep a minimal but full copy of E3SM inputdata in this folder, because most CCSI users don't have access right to E3SM data repository. 
 
-##### **Additionally,** for NGEE-Arctic Project, we have the following site-specific input data.
+##### **Additionally,** for site-level or project-specific purpose, the following site-specific input data may be used.
 ```
-$CCSI_DIR/proj-shared/project_acme/cesminput_ngee/
+/nfs/data/ccsi/proj-shared/E3SM/inputdata
 ```
 
 
@@ -77,14 +118,17 @@ $CCSI_DIR/proj-shared/project_acme/cesminput_ngee/
 
 [**NOTE:** *For ELM CUSTOMIZED configuration with options of CPL_BYPASS & User-defined PFT*](https://github.com/fmyuan/E3SM/wiki/elm-model-customizing-(1)-cpl_bypass)
 
+[**NOTE:** *For this example and other to work, it is needed to clone pt-e3sm-inputdata repo*](https://github.com/fmyuan/pt-e3sm-inputdata)
+
+
 ### II-1. ELM only test, with user-defined DATM dataset
 
 * **STEP 1. Create a PTCLM case**
 
 ```
-  1) cd $CCSI_DIR/proj-shared/models/E3SM/cime/scripts
+  1) cd $E3SM_MODEL_DIR/cime/scripts
 
-  2) ./create_newcase --case /lustre/or-hydra/cades-ccsi/proj-shared/project_acme/cases/testELM_US-Brw_I1850CNPRDCTCBC --res CLM_USRDAT --mach cades --compiler gnu --compset I1850CNPRDCTCBC --project ccsi --walltime 00:30:00
+  2) ./create_newcase --case /lustre/or-scratch/cades-ccsi/proj-shared/project_acme/cases/testELM_US-Brw_I1850CNPRDCTCBC --res ELM_USRDAT --mach cades --compiler gnu --compset I1850CNPRDCTCBC --project ccsi --walltime 00:30:00
 ```
 
 * **STEP 2. Build the case created in STEP 1 (user-defined 1 point dataset, namely '1x1pt_US-Brw' from 1985-2015)**
