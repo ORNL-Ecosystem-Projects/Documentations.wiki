@@ -25,11 +25,15 @@ Then, **RESTART** machine to complete WSL installation and update to WSL2.
 
 ### **2.** _Ubuntu within WSL_
 
+**A NOTE on 03-15-2022**: New Windows OS offers WSL installing by default of Ubuntu via PowerShell command: 'wsl --install'. My test shows that it's working, but NOT works if restart your system and login with non-admin account. So my suggestion is still to install it by following the mannual steps in [WSL installing docs](https://docs.microsoft.com/en-us/windows/wsl/install-win10#manual-installation-steps).  
+
 #### (a) Download and Install Ubuntu App for WSL
  
 Now, it's time to download one of WSL supported LINUX Kernel Packages. SEE[WSL linux kernel](https://docs.microsoft.com/en-us/windows/wsl/install-win10#step-4---download-the-linux-kernel-update-package)
 
 Here it's an example of Ubuntu 20.4 for WSL. [Ubuntu for WSL](https://wslstorestorage.blob.core.windows.net/wslblob/wsl_update_x64.msi)
+
+(```NOTE: the version is always in changing. So just go to Windows app store and download it ```)
 
 Right click the downloaded package to run it to install (as an Admin). 
 
