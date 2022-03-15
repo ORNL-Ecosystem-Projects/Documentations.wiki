@@ -64,7 +64,42 @@ Then, type command to upgrade/update them:
 sudo apt upgrade
 ```
 
-**NOTE:** this command also will update all later-installed packages if running again.
+**NOTE (1):** this command also will update all later-installed packages if running again.
+
+**NOTE (2):** You may have gotten errors, like 'http://archive.ubuntu.com ... temporarily unresolvable  ... failure ....'. THIS actually implies that you have with WSL2, which automatically generate '/etc/resolv.conf' file, which very likely incorrectly setup. SO do the following:
+
+FIRST, back to WSL1, by open a PowerShell terminal using admin login, and,
+```
+>wsl --set-version Ubuntu 1
+```
+It will shutdown any Ubuntu linux terminal and backward WSL2 to 1. Then start Ubuntu again. And make a copy of '/etc/resolv.conf', which actually is a link to '/run/resolvconf/resolv.conf', and edit it as following
+```
+$sudo cp /run/resolvconf/resolv.conf /etc/wsl.conf
+
+$ sudo vi /etc/wsl.conf
+(comment out 2 lines by removing #, while leave the rest nameserver(s) as is(are):
+[network]
+generateResolvConf = false
+)
+```
+
+SECOND, in the PowerShell terminal, restart WSL to 2, as following,
+
+```
+> wsl --set-version Ubuntu 2
+```
+
+It will shutdown Ubuntu terminal again. When WSL2 ready, open Ubuntu terminal, and copy '/etc/wsl.conf' to '/etc/resolv.conf',
+```
+$sudo rm /etc/resolv.conf
+(This will remove the fake link)
+
+$sudo cp /etc/wsl.conf /etc/resolv.conf
+```
+
+FINALLY, restart Ubuntu and the name servers issue will be gone.
+
+
 
 ## **II.** Compilers under WSL/Ubuntu for ELM
 Ubuntu default packages usually don't include compilers. Here is how to get GNU Compilers, usually of the most recent version, from Ubuntu update servers.
@@ -98,9 +133,13 @@ MPI wrapper, such as MPICH, can be installed as following:
 sudo apt-get install mpich
 ```
 
-Again, this will install MPICH, of recent version, into `/usr/bin`, usually with gcc/g++/gfortran just installed above. 
+This will install MPICH, of recent version, into `/usr/bin`, usually with gcc/g++/gfortran just installed above. 
 
 
+FOR Openmpi, it's installed as:
+```
+sudo apt install openmpi-bin
+```
 
 
 ## **III.** Tools/Software Packages required for ELM
