@@ -1,6 +1,6 @@
 # GCC Installation on Mac
 
-**UPDATED for [High Sierra (darwin 10.13.6)](https://github.com/fmyuan/E3SM/wiki/GCC-8.2-Building-on-Mac-OSX-High-Sierra-(darwin-10.13.6)#gcc-82-installation-on-mac-osx-high-sierra)**
+**UPDATED for Mac OS Big Sur**
 
 Mac Linux-alike OS doesn't provide upgraded GNU Compliers (GCC), other than LLVM Clang. It says having a gcc and g++ compilers, but actually its Clang (compatible with GCC). Unfortunately and obviously, it doesn't work with FORTRAN code.
 
@@ -9,50 +9,50 @@ It's suggested that ***nearly most recent*** stable releases are downloaded from
 
 (NOTE: those are actually needed for building other libraries. So in order to be automatically loaded, it's better to add the bin folder into #PATH and lib folder into #LD_LIBRARY_PATH (Mac doesn't have this environmental variable anymore, but better have one by doing so in .bashrc).
 
-(1) **autoconf-2.69**
+(1) **autoconf-2.71**
 
 ```
-  ./configure --prefix=/usr/local/autotools
+  CC=clang CXX=clang++ ./configure --prefix=/usr/local/autotools
   make 
   sudo make install
 ```
 `make check` takes a long time to finish with a lot of FAILs. It seems no problem at all.
 
-(2) **automake-1.15**
+(2) **automake-1.16.5**
 
 
 ```
-  ./configure --prefix=/usr/local/autotools
+  CC=clang CXX=clang++ ./configure --prefix=/usr/local/autotools
   make 
   sudo make install
 ```
 `make check` takes a long time with a few FAILs. 
   
 
-(3) **libtools-2.4.6**
+(3) **libtools-2.4.7**
 
 
 ```
-  ./configure --prefix=/usr/local/autotools
+  CC=clang CXX=clang++ ./configure --prefix=/usr/local/autotools
   make 
   sudo make install
 ```
 
-(4) **make-4.2.1**
+(4) **make-4.3**
 
 (Mac version is 3.8.1@2006)
 
 ```
-  ./configure --prefix=/usr/local/autotools
+  CC=clang CXX=clang++ ./configure --prefix=/usr/local/autotools
   make all
   make check
   sudo make install
 ```
 
-(5) **wget-1.18** 
+(5) **wget-1.21.3** 
 
 ```
-  ./configure --prefix=/usr/local --without-zlib --without-ssl --without-psl CC=clang CXX=clang
+  CC=clang CXX=clang++ ./configure --prefix=/usr/local --without-ssl --without-psl --without-zlib
   make all
   make check
   sudo make install
@@ -66,16 +66,16 @@ WGET is required by GCC to download a few external prerequisites. It may be repl
 
  After untar the source package, enter the source code folder and download the prerequisites
 ```
-cd gcc-5.4.0
+cd gcc-XXX
 ./contrib/download_prerequisites
 ```
 (2)**build and install**
 
 It's better to do the building and installing outside the source code folder.
 ```
-mkdir gcc-5.4.0_builddir
-cd gcc-5.4.0_builddir
-../gcc-5.4.0/configure --prefix=/usr/local/gcc-5.4.0 --enable-bootstrap --enable-languages=c,c++,fortran,java CC=clang CXX=clang++
+mkdir gcc_builddir
+cd gcc_builddir
+../gcc-XXX/configure --prefix=/usr/local/gcc-x --enable-bootstrap --enable-languages=c,c++,fortran,java CC=clang CXX=clang++
 make all
 sudo make install
 ```
@@ -84,18 +84,18 @@ sudo make install
 `make check` doesn't work, if no GNU autogen package.
 
 ## MPICH Installation
-For CLM and PFLOTRAN, it needs MPI. MPICH is a good choice. It MUST be built with GCC from above. 
+For ELM (CLM) and PFLOTRAN, it needs MPI. MPICH is a good choice. It MUST be built with GCC from above. 
 ```
-./configure CC=/usr/local/gcc-5.4.0/bin/gcc \
-CXX=/usr/local/gcc-5.4.0/bin/g++ \
-F77=/usr/local/gcc-5.4.0/bin/gfortran \
-FC=/usr/local/gcc-5.4.0/bin/gfortran \
-CFLAGS="-DgFortran -D_LARGE_SOURCE -D_FILE_OFFSET_BITS=64 -I/usr/local/gcc-5.4.0/include -I/usr/local/zlib-1.2.8/include" \
-CXXFLAGS="-I/usr/local/gcc-5.4.0/include -I/usr/local/zlib-1.2.8/include" \
-FCFLAGS="-I/usr/local/gcc-5.4.0/include -I/usr/local/zlib-1.2.8/include" \
-FFLAGS="-I/usr/local/gcc-5.4.0/include -I/usr/local/zlib-1.2.8/include" \
-LDFLAGS="-L/usr/local/gcc-5.4.0/lib -L/usr/local/zlib-1.2.8/lib" \
---prefix=/usr/local/mpich-3.2-gcc54 --enable-static --enable-shared
+./configure CC=/usr/local/gcc-x/bin/gcc \
+CXX=/usr/local/gcc-x/bin/g++ \
+F77=/usr/local/gcc-x/bin/gfortran \
+FC=/usr/local/gcc-x/bin/gfortran \
+CFLAGS="-DgFortran -D_LARGE_SOURCE -D_FILE_OFFSET_BITS=64 -I/usr/local/gcc-x/include " \
+CXXFLAGS="-I/usr/local/gcc-x/include " \
+FCFLAGS="-I/usr/local/gcc-x/include " \
+FFLAGS="-I/usr/local/gcc-x/include " \
+LDFLAGS="-L/usr/local/gcc-x/lib " \
+--prefix=/usr/local/gcc-x/mpich-3.x-gcc --enable-static --enable-shared
 ```
 NOTE: (1) higher version of ZLIB may be required (check Mac's version first), such as above the user-built zlib in /usr/local/zlib-1.2.8. If using mac's own zlib, remove those options; (2) in the configuring above, `\` is the line break sign and should be removed if in one line.
 
