@@ -1,6 +1,6 @@
 # GCC Installation on Mac
 
-**UPDATED for Mac OS Big Sur**
+**UPDATED for Mac OS Big Sur (2022-03-30)**
 
 Mac Linux-alike OS doesn't provide upgraded GNU Compliers (GCC), other than LLVM Clang. It says having a gcc and g++ compilers, but actually its Clang (compatible with GCC). Unfortunately and obviously, it doesn't work with FORTRAN code.
 
@@ -75,7 +75,7 @@ It's better to do the building and installing outside the source code folder.
 ```
 mkdir gcc_builddir
 cd gcc_builddir
-../gcc-XXX/configure --prefix=/usr/local/gcc-x --enable-bootstrap --enable-languages=c,c++,fortran,java CC=clang CXX=clang++
+../gcc-XXX/configure --prefix=/usr/local/gcc-x --enable-bootstrap --enable-languages=c,c++,fortran CC=clang CXX=clang++
 make all
 sudo make install
 ```
