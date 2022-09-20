@@ -138,7 +138,7 @@ __Macro.cmake__:
   set(CPPDEFS "${CPPDEFS}  -DFORTRANUNDERSCORE -DNO_R16 -DCPRGNU -DCPL_BYPASS")
 ```
 
-OR, (for newer version ELM), add one line into __macros_cmake/universal_cmake__:
+OR, (for newer version ELM since 2021-Oct), add one line into __cmake_macros/universal_cmake__:
 ```
 string(APPEND CPPDEFS " -DCPL_BYPASS")
 ```
