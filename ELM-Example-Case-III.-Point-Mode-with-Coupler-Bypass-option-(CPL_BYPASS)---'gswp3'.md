@@ -37,7 +37,7 @@
   3) cd $PROJECT_E3SM/cases/Test_elm-ICB1850CNPRDCTCBC
 
   4) ./xmlchange, (OR, vi env_run.xml)
-             --id CLM_USRDAT_NAME --val 1x1pt_US-Brw
+             --id ELM_USRDAT_NAME --val 1x1pt_beo
 
  ADDITIONALLY, 
  if 'accelerated spinup', you need to edit 'env_run.xml' as following:
@@ -68,8 +68,25 @@
       <desc>number of tasks for each component</desc>
     </entry> 
 
+    <entry id="NTASKS_PER_INST">
+      <type>integer</type>
+      <values>
+        <value compclass="ATM">1</value>
+        <value compclass="CPL">1</value>
+        <value compclass="OCN">1</value>
+        <value compclass="WAV">1</value>
+        <value compclass="GLC">1</value>
+        <value compclass="ICE">1</value>
+        <value compclass="ROF">1</value>
+        <value compclass="LND">1</value>
+        <value compclass="ESP">1</value>
+      </values>
+      <desc>number of tasks for each component</desc>
+    </entry> 
+
 OR, 
 ./xmlchange NTASKS=1
+./xmlchange NTASKS_PER_INST=1
 
 IF PNETCDF is not available,
 ./xmlchange PIO_TYPENAME=netcdf
@@ -86,12 +103,22 @@ IF PNETCDF is not available,
 ```
  metdata_type = 'gswp3'
  metdata_bypass = '$E3SM_INPUTDATA/atm/datm7/1x1pt_US-Brw/cpl_bypass_GSWP3'
+ fsurdat = '$E3SM_INPUTDATA/lnd/clm2/surfdata_map/surfdata_1x1pt_beo-GRID_simyr1850_c360x720_c171002.nc'
+ flanduse_timeseries = '$E3SM_INPUTDATA/lnd/clm2/surfdata_map/landuse.timeseries_1x1pt_beo-GRID_simyr1850-2015_c180423.nc'
  aero_file = '$E3SM_INPUTDATA//atm/cam/chem/trop_mozart_aero/aero/aerosoldep_monthly_1850_mean_1.9x2.5_c090803.nc'
  CO2_file = '$E3SM_INPUTDATA//atm/datm7/CO2/fco2_datm_1765-2007_c100614.nc'
  nyears_ad_carbon_only = 25
  spinup_mortality_factor = 10
 ```
-*NOTE*: (1)the last 2 options are optional, but which can accelerate spinup much better. (2) Those options are to instruct model read datasets from indicated directory or files. In this case, the 'metdata' is located in directory ```metdata_bypass``` with 7 files ```GSWP3_*_1901-2014_z14.nc```, and an ascii file ``zone_mappings.nc``.
+*NOTE*: 
+(1)the last 2 options are optional, but which can accelerate spinup much better. 
+
+(2) Those options are to instruct model read datasets from indicated directory or files. 
+
+In this case, the 'metdata' is located in directory ```metdata_bypass``` with 7 files ```GSWP3_*_1901-2014_z14.nc```, and an ascii file ``zone_mappings.txt``. So, make sure those files are existed in those inputdata directories.
+
+TWO (2) surface data, 'fsurdat=...', 'flanduse_timeseries=...', are used for spinups and transient runs. Make sure they are in the specified directories and file names are correct. IF NOT, edit as NEEDED.
+
 
 **THEN**, re-issue command ```./case.setup```
 
@@ -109,6 +136,11 @@ __Macro.make__:
 __Macro.cmake__:
 ```
   set(CPPDEFS "${CPPDEFS}  -DFORTRANUNDERSCORE -DNO_R16 -DCPRGNU -DCPL_BYPASS")
+```
+
+OR, (for newer version ELM), add one line into __macros_cmake/universal_cmake__:
+```
+string(APPEND CPPDEFS " -DCPL_BYPASS")
 ```
 
 **THEN**, build the model:
