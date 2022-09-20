@@ -37,7 +37,7 @@
   3) cd $PROJECT_E3SM/cases/Test_elm-ICB1850CNPRDCTCBC
 
   4) ./xmlchange, (OR, vi env_run.xml)
-             --id ELM_USRDAT_NAME --val 1x1pt_beo
+             --id ELM_USRDAT_NAME --val 1x1pt_beo-GRID
 
  ADDITIONALLY, 
  if 'accelerated spinup', you need to edit 'env_run.xml' as following:
