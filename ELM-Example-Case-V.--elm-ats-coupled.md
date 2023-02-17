@@ -1,12 +1,15 @@
 # **ELM Examples of Setting-up, Configuring, Building, and Running V.**
 
-** ELM-ATS case at Portage River outlet nearby-town, Oakharbor **
+**ELM-ATS case at Portage River outlet nearby-town, Oakharbor**
 
 **__NOTE:__** 
 
 * In these examples, there are 4 __user-defined__ ENVs variables of directories: **$E3SM_INPUTDATA, $E3SM_ROOT, $PROJECT_E3SM**, for inputdata, e3sm model source codes, and root directory for cases and runs, respectively. __USERS must have created these, and cloned both data and e3sm codes.__
 
-* $E3SM_INPUTDATA is cloned repository of a few site-level full datasets to run offline ELM, from [pt-e3sm-inputdata](https://github.com/fmyuan/pt-e3sm-inputdata)
+* $E3SM_INPUTDATA is cloned repository of a few site-level full datasets to run offline ELM, from [pt-e3sm-inputdata](https://github.com/fmyuan/pt-e3sm-inputdata). 
+
+**The 'ELM_USR_NAME' for this example is called `1x1pt_Oakharbor`**
+
 
 * Upon user's machine, $MACH_NAME is needed for E3SM. In these examples, **'mymac'** for MacOS/linux, **'wsl'** for Windows Subsystem for Linux, OR, **'cades'** for a cluster in ORNL, may be directly used. 
 
@@ -22,7 +25,7 @@
 
 ## ++++++++++++++++++++++++++++++++++++++++++++
 
-## **CASE III**: single-point user-defined ```satm-elm``` (CPL_BYPASS metdata_type of ```'GSWP3```).
+## **CASE V**: single-point user-defined ```satm-elm``` (CPL_BYPASS metdata_type of ```'GSWP3```).
 
 
 * **STEP 1. Create a PTCLM case, with ```--compset ICBxxxx```**
@@ -30,16 +33,16 @@
 ```
   1) cd $E3SM_ROOT/cime/scripts
 
-  2) ./create_newcase --case $PROJECT_E3SM/cases/Test_elm-ICB1850CNPRDCTCBC --res ELM_USRDAT --mach $MACH_NAME --compiler gnu --compset ICB1850CNPRDCTCBC --walltime 06:00:00
+  2) ./create_newcase --case $PROJECT_E3SM/cases/elm_ats-ICB1850CNPRDCTCBC --res ELM_USRDAT --mach $MACH_NAME --compiler gnu --compset ICB1850CNPRDCTCBC --walltime 06:00:00
 ```
 
-* **STEP 2. Configure the case created in STEP 1 (extracted 1 grid dataset from half-degree global one, namely '1x1pt_US-Brw' from 1901-2014)**
+* **STEP 2. Configure the case created in STEP 1 (extracted 1 grid dataset from half-degree global one, namely '1x1pt_Oakharbor' from 1901-2014)**
 
 ```  
   3) cd $PROJECT_E3SM/cases/Test_elm-ICB1850CNPRDCTCBC
 
   4) ./xmlchange, (OR, vi env_run.xml)
-             --id ELM_USRDAT_NAME --val 1x1pt_beo-GRID
+             --id ELM_USRDAT_NAME --val 1x1pt_Oakharbor
 
  ADDITIONALLY, 
  if 'accelerated spinup', you need to edit 'env_run.xml' as following:
@@ -105,8 +108,8 @@ IF PNETCDF is not available,
 ```
  metdata_type = 'gswp3'
  metdata_bypass = '$E3SM_INPUTDATA/atm/datm7/1x1pt_US-Brw/cpl_bypass_GSWP3'
- fsurdat = '$E3SM_INPUTDATA/lnd/clm2/surfdata_map/surfdata_1x1pt_beo-GRID_simyr1850_c360x720_c171002.nc'
- flanduse_timeseries = '$E3SM_INPUTDATA/lnd/clm2/surfdata_map/landuse.timeseries_1x1pt_beo-GRID_simyr1850-2015_c180423.nc'
+ fsurdat = '$E3SM_INPUTDATA/lnd/clm2/surfdata_map/surfdata_1x1pt_Oakharbor_simyr1850_c360x720_c171002.nc'
+ flanduse_timeseries = '$E3SM_INPUTDATA/lnd/clm2/surfdata_map/landuse.timeseries_1x1pt_Oakharbor_simyr1850-2015_c180423.nc'
  aero_file = '$E3SM_INPUTDATA//atm/cam/chem/trop_mozart_aero/aero/aerosoldep_monthly_1850_mean_1.9x2.5_c090803.nc'
  CO2_file = '$E3SM_INPUTDATA//atm/datm7/CO2/fco2_datm_1765-2007_c100614.nc'
  nyears_ad_carbon_only = 25
@@ -128,21 +131,11 @@ TWO (2) surface data, 'fsurdat=...', 'flanduse_timeseries=...', are used for spi
 
 * **STEP 3. Build the case from STEP 1-2**
 
-*FOR ```CPL_BYPASS```*, ONE more editing IS required before code compiling. Edit ``Macro.make`` and ``Macro.cmake`` under case directory as following (appending ```-DCPL_BYPASS``` into CPPDEFS)
+*FOR ```ELM-ATS coupled```*, ONE more editing or checking IS required before code compiling. 
 
-__Macro.make__:
+(for newer version ELM since 2021-Oct), checking CAREFULLY __cmake_macros/userdefined_cmake__:
 ```
-  CPPDEFS := $(CPPDEFS)  -DFORTRANUNDERSCORE -DNO_R16 -DCPRGNU -DCPL_BYPASS
-```
-
-__Macro.cmake__:
-```
-  set(CPPDEFS "${CPPDEFS}  -DFORTRANUNDERSCORE -DNO_R16 -DCPRGNU -DCPL_BYPASS")
-```
-
-OR, (for newer version ELM since 2021-Oct), add one line into __cmake_macros/universal_cmake__:
-```
-string(APPEND CPPDEFS " -DCPL_BYPASS")
+string(APPEND CPPDEFS " -DCPL_BYPASS -DUSE_EMI_ATS")
 ```
 
 **THEN**, build the model:
@@ -160,7 +153,7 @@ string(APPEND CPPDEFS " -DCPL_BYPASS")
 ```
 
 ***NOTES:*** 
-*(a) the run direcory is:```$PROJECT_E3SM/cases/Test_elm_ICB1850CNPRDCTCBC/run```
+*(a) the run direcory is:```$PROJECT_E3SM/cases/elm-ats_ICB1850CNPRDCTCBC/run```
       
 *(b) The run length is 5 days, with monthly output, i.e. NO real data write out EXCEPT for restart files at the end. 
 
