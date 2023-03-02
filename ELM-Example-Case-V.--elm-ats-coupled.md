@@ -8,6 +8,8 @@
 
 * In this example, there are 3 __user-defined__ ENVs variables of directories: **$E3SM_INPUTDATA, $E3SM_ROOT, $PROJECT_E3SM**, for inputdata, e3sm model source codes, and root directory for cases and runs, respectively. __USERS must have created these, and cloned both data and e3sm codes.__
 
+__FOR this ELM-ATS example, the source ELM codes are branch `EMI-ats` as [ELM-ATS branch]( https://github.com/fmyuan/E3SM/tree/EMI-ats)__
+
 * For ATS installed inc/libs, there are at least 2 __user-defined__ ENVs variables of directories: **$AMANZI_TPLS_DIR, $ATS_DIR**, for TPLs and ATS with elm-ats interface API installed, respectively. __USERS must have created these, and BOTH are built successfully.__
 
 
