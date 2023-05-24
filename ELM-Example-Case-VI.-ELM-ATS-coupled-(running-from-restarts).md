@@ -1,6 +1,6 @@
-# **ELM Examples of Setting-up, Configuring, Building, and Running V.**
+# **ELM Examples of Setting-up, Configuring, Building, and Running VI.**
 
-**ELM-ATS case at Portage River outlet nearby-town, Oakharbor, OHIO **
+**ELM-ATS case at Portage River outlet nearby-town, Oakharbor, OHIO. -- from restarts **
 
 ![image](https://user-images.githubusercontent.com/1952960/222477839-f5d3f95f-0f7d-4dee-90fa-88d0db1e2b53.png)
 
