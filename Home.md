@@ -15,6 +15,9 @@
 * [CASE I](https://github.com/fmyuan/E3SM/wiki/ELM-Example-Case-I.-Point-Mode), [CASE II](https://github.com/fmyuan/E3SM/wiki/ELM-Example-Case-II.-Point-Mode-with-Coupler-Bypass-option-(CPL_BYPASS)---'site'), [CASE III](https://github.com/fmyuan/E3SM/wiki/ELM-Example-Case-III.-Point-Mode-with-Coupler-Bypass-option-(CPL_BYPASS)---'gswp3'), [CASE IV](https://github.com/fmyuan/E3SM/wiki/ELM-Example-Case-IV.-One-Single-Step-to-Setup-Build-Run-ELM,-using-OLMT)
 
 * [CASE V](https://github.com/fmyuan/E3SM/wiki/ELM-Example-Case-V.--elm-ats-coupled) - ELM-ATS coupled
+
+* [CASE VI](https://github.com/fmyuan/E3SM/wiki/ELM-Example-Case-VI.--ELM-running-from-pre-stage-restarts#elm-examples-of-setting-up-configuring-building-and-running-vi) - ELM-ATS case of transient stage starting from pre-staged restarts
+
 ### **(1) _Codes_, _Inputdata_, and _Scripts_ for configuring, building, and running**
 
 #### _- Model Codes_ (really mathematical algorithms)
