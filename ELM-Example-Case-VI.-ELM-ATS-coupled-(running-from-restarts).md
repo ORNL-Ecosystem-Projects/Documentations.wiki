@@ -1,6 +1,6 @@
 # **ELM Examples of Setting-up, Configuring, Building, and Running VI.**
 
-**ELM-ATS case at Portage River outlet nearby-town, Oakharbor, OHIO. -- from restarts **
+**ELM-ATS case, `restarting from pre-run ending at model year 1980`, at Portage River outlet nearby-town, Oakharbor, OHIO.**
 
 ![image](https://user-images.githubusercontent.com/1952960/222477839-f5d3f95f-0f7d-4dee-90fa-88d0db1e2b53.png)
 
@@ -37,33 +37,33 @@ $E3SM_INPUTDATA/lnd/clm2/ats/
 
 ## ++++++++++++++++++++++++++++++++++++++++++++
 
-## **CASE V**: single-point user-defined ```satm-elm``` (CPL_BYPASS metdata_type of ```'GSWP3```).
+## **CASE VI**: single-point user-defined ```satm-elm``` (CPL_BYPASS metdata_type of ```'GSWP3```) COMPSET of 20TRCNPRDCTCBC.
 
 
-* **STEP 1. Create a PTCLM case, with ```--compset ICBxxxx```**
+* **STEP 1. Create a PTCLM case, with ```--compset ICB20TRCNPRDCTCBC```**
 
 ```
   1) cd $E3SM_ROOT/cime/scripts
 
-  2) ./create_newcase --case $PROJECT_E3SM/cases/elm_ats-ICB1850CNPRDCTCBC --res ELM_USRDAT --mach $MACH_NAME --compiler gnu --compset ICB1850CNPRDCTCBC --walltime 06:00:00
+  2) ./create_newcase --case $PROJECT_E3SM/cases/testcase_column_tr --res ELM_USRDAT --mach $MACH_NAME --compiler gnu --compset ICB20TRCNPRDCTCBC --walltime 06:00:00
 ```
 
 * **STEP 2. Configure the case created in STEP 1 (extracted 1 grid dataset from half-degree global one, namely '1x1pt_Oakharbor' from 1901-2014)**
 
 ```  
-  3) cd $PROJECT_E3SM/cases/elm_ats-ICB1850CNPRDCTCBC
+  3) cd $PROJECT_E3SM/cases/testcase_column_tr
 
   4) ./xmlchange, (OR, vi env_run.xml)
              --id ELM_USRDAT_NAME --val 1x1pt_Oakharbor-GRID
 
- ADDITIONALLY, 
- if 'accelerated spinup', you need to edit 'env_run.xml' as following:
-             --id CLM_FORCE_COLDSTART --val on
-             --id CLM_ACCELERATED_SPINUP --val on
-             --id CLM_BLDNML_OPTS --val '-bgc bgc -nutrient cn -nutrient_comp_pathway rd  -soil_decomp ctc -methane -nitrif_denitrif' 
-     (i.e. remove P limitation for ad_spinup)
+```
+ *By default*, model will run for 5 model-days, with restart file output by end of simulation. So need to change this setting as following
 
 ```
+  5) ./xmlchange --id STOP_N --val 165
+     ./xmlchange --id REST_N --val 10  (NOTE: this is optional, meaning output restart files every 10 years)
+```
+
  *By default*, the model run on machine is upon some pre-configured PE setting. For an example, the case setup by now MAY or MAY NOT run model on 1 node with 8 MPI Task or '-1'. If so, that's not good for 1 PT model, so vi ```env_mach_pes.xml``` as following so that model runs on 1 node with 1 MPI Tasks
 
 ``` 
@@ -122,8 +122,9 @@ IF PNETCDF is not available,
 ```
  metdata_type = 'gswp3'
  metdata_bypass = '$E3SM_INPUTDATA/atm/datm7/atm_forcing.datm7.GSWP3.0.5d.v2.c180716_Oakharbor-Grid/cpl_bypass_full'
- fsurdat = '$E3SM_INPUTDATA/lnd/clm2/surfdata_map/surfdata_1x1pt_Oakharbor-GRID_simyr1850_c360x720_c20220201.nc'
- flanduse_timeseries = '$E3SM_INPUTDATA/lnd/clm2/surfdata_map/landuse.timeseries_1x1pt_Oakharbor-GRID_simyr1850-2015_c360x720_c20220201.nc'
+ fsurdat = '$E3SM_INPUTDATA/lnd/clm2/surfdata_map/surfdata_1x1pt_Oakharbor-GRID_simyr1850_c360x720_c20230520.nc'
+ flanduse_timeseries = '$E3SM_INPUTDATA/lnd/clm2/ats/testcase_column_sp.elm.r.0601-01-01-00000.nc'
+ finidat =
  aero_file = '$E3SM_INPUTDATA//atm/cam/chem/trop_mozart_aero/aero/aerosoldep_monthly_1850_mean_1.9x2.5_c090803.nc'
  CO2_file = '$E3SM_INPUTDATA//atm/datm7/CO2/fco2_datm_1765-2007_c100614.nc'
  nyears_ad_carbon_only = 25
@@ -135,21 +136,37 @@ IF PNETCDF is not available,
 
 ```
 *NOTE*: 
-(1)the last 3 options are for ATS. If `use_ats = .false.`, ELM-ATS model will run as ELM only. 
+(1)the last 3 options are for ATS. If `use_ats = .false.`, ELM-ATS model will run as ELM only (but with ATS coupled codes). 
 
 (2) Those options are to instruct model read datasets from indicated directory or files. 
 
 In this case, the 'metdata' is located in directory ```metdata_bypass``` with 7 files ```GSWP3_*_1901-2014_z19.nc```, and an ascii file ``zone_mappings.txt``. So, make sure those files are existed in those inputdata directories.
 
-TWO (2) surface data, 'fsurdat=...', 'flanduse_timeseries=...', are used for spinups and transient runs. Make sure they are in the specified directories and file names are correct. IF NOT, edit as NEEDED.
+TWO (2) surface data, 'fsurdat=...', 'flanduse_timeseries=...', are used for spinups and transient runs. Make sure they are in the specified directories and file names are correct. `flanduse_timeseries=' '` implies that no dynamical LULC data for transient stage. IF NOT, edit as NEEDED.
 
-(3) an example `user_nl_elm` file is under `$E3SM_INPUTDATA/lnd/clm2/ats`
+(3) an example `user_nl_elm_column_tr` file is under `$E3SM_INPUTDATA/lnd/clm2/ats`
 
 **THEN**, re-issue command ```./case.setup```
 
 
+* **STEP 3. Copy pre-stage restart files to RUN_DIR**
 
-* **STEP 3. Build the case from STEP 1-2**
+
+Under `$E3SM_INPUTDATA/lnd/clm2/ats`, there are 5 retart files produced from pre-run until date/time of 1980-01-01-00000:   2 'rpointer.*' files, `rpointer.drv`, `rpointer.lnd`, and 3 real restart files: `testcase_column_tr.cpl.r.1980-01-01-0000.nc`, `testcase_column_tr.elm.r.1980-01-01-0000.nc`, 
+ `testcase_column_tr.elm.rh0.1980-01-01-0000.nc`. The first 2 file names are indicated in those 2 `rpointer.*` files above.
+
+ **COPY** those 5 files to case RUN directory. THEN issue the following command:
+```
+./xmlchange CONTINUE_RUN=TRUE
+./xmlchange STOP_N=35
+```
+This will tell model to run from starting time of 1980-01-01-0000, using those restart files just copied, for another 35 years (until end of 2014).
+
+
+
+
+
+* **STEP 4. Build the case from STEP 1-2**
 
 *FOR ```ELM-ATS coupled```*, ONE more editing or checking IS required before code compiling. 
 
@@ -206,26 +223,16 @@ endif()
 ***NOTES:*** 
 *(a) the `column_elm4ats.xml` example under ```$E3SM_INPUTDATA/lnd/clm2/ats``` has a few hard-wired PATH/FILE names, So must edit it as what really copied or changed in your case.
 
-*(b) the run direcory is:```$PROJECT_E3SM/cases/elm-ats_ICB1850CNPRDCTCBC/run```
+*(b) the run direcory is:```$PROJECT_E3SM/cases/testcase_column_tr/run```
       
-*(c) The run length is 5 days, with monthly output, i.e. NO real data write out EXCEPT for restart files at the end. 
+*(c) The run length is set by STOP_N and STOP_OPTION, with monthly output, and every 10-year of restart files. 
 
 *(d) If you'd like what-ever time-length of the simulation, editing ```env_run.xml```, for an example, like the following:
 ```
   --id STOP_OPTION nyears
-  --id STOP_N 200
- (These editing will let model run 200 years, with monthly outputs of default variables, AND will produce 2 restart files)
-```
-*(d) If simulation may not be finished in WALLCLOCK time, it will crash. Then have to editing ```env_run.xml``` to resume run:
+  --id STOP_N 5
+ (These editings will let model run 5 years, with monthly outputs of default variables, AND will produce 3 restart files and modify files of `rpointer.drv` and `rpointer.lnd`)
 
-```
-   --id CONTINUE_RUN TRUE
-```
-NOTE: The unfinished run MUST have produced 2 restart files, *.elm.r.*.nc, *.cpl.r.*.nc. IF NOT, have to redo run from beginning, with smaller interval for producing restart files, like (retart file writing every 10 years):
-
-```
-  --id REST_N 10
-  --id REST_OPTION nyears
 ```
 
 
