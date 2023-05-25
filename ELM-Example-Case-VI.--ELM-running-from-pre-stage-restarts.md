@@ -236,3 +236,26 @@ endif()
 ```
 
 
+
+
+
+
+
+## ++++++++++++++++++++++++++++++++++++++++++++
+
+## **CASE VI-2**: 5-point user-defined ```satm-elm``` (CPL_BYPASS metdata_type of ```'GSWP3```) COMPSET of 20TRCNPRDCTCBC, i.e. a hillslope toy case.
+
+***Same STEPs as above***, except for:
+
+* **STEP 1 (2)**: case name shall be `testcase_hillslope_tr` (or whatever you named), like
+```
+./create_newcase --case $PROJECT_E3SM/cases/testcase_hillslope_tr --res ELM_USRDAT --mach $MACH_NAME --compiler gnu --compset ICB20TRCNPRDCTCBC --walltime 06:00:00
+```
+
+* **STEP 2 (4)**: `USER_DATA_NAME` is `5x1pt_Oakharbor-Grid`
+
+* **STEP 2 (6)**: (optional) `NTASKS` any number from 1 - 5 (i.e. parallel setting for MPI cores)
+
+* **STEP 2 (7)**: `user_nl_elm` example is `user_nl_elm_hillslope` or `user_nl_elm_hillslope_tr`, with restart files named as `testcase_hillslope_tr.*.nc`
+
+
