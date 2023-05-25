@@ -60,7 +60,8 @@ $E3SM_INPUTDATA/lnd/clm2/ats/
  *By default*, model will run for 5 model-days, with restart file output by end of simulation. So need to change this setting as following
 
 ```
-  5) ./xmlchange --id STOP_N --val 165
+  5) ./xmlchange --id STOP_OPTION --val nyears
+     ./xmlchange --id STOP_N --val 165
      ./xmlchange --id REST_N --val 10  (NOTE: this is optional, meaning output restart files every 10 years)
 ```
 
