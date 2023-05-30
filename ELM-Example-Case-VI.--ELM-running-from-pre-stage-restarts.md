@@ -153,8 +153,8 @@ TWO (2) surface data, 'fsurdat=...', 'flanduse_timeseries=...', are used for spi
 * **STEP 3. Copy pre-stage restart files to RUN_DIR**
 
 
-Under `$E3SM_INPUTDATA/lnd/clm2/ats`, there are 5 retart files produced from pre-run until date/time of 1980-01-01-00000:   2 'rpointer.*' files, `rpointer.drv`, `rpointer.lnd`, and 3 real restart files: `testcase_column_tr.cpl.r.1980-01-01-0000.nc`, `testcase_column_tr.elm.r.1980-01-01-0000.nc`, 
- `testcase_column_tr.elm.rh0.1980-01-01-0000.nc`. The first 2 file names are indicated in those 2 `rpointer.*` files above.
+Under `$E3SM_INPUTDATA/lnd/clm2/ats`, there are 6 retart files produced from pre-run until date/time of 1980-01-01-00000:   2 'rpointer.*' files, `rpointer.drv`, `rpointer.lnd`, and 4 restart data files: `testcase_column_tr.cpl.r.1980-01-01-0000.nc`, `testcase_column_tr.elm.r.1980-01-01-0000.nc`, 
+ `testcase_column_tr.elm.rh0.1980-01-01-0000.nc`, `testcase_column_tr.elm.h0.1980-01-01-0000.nc`. The first 2 file names are indicated in those 2 `rpointer.*` files above.
 
  **COPY** those 5 files to case RUN directory. THEN issue the following command:
 ```
