@@ -6,26 +6,12 @@
 
 See [WSL installing docs](https://docs.microsoft.com/en-us/windows/wsl/install-win10#manual-installation-steps)
 
-With WINDOWS 10 and above, WSL is bundled with OS, BUT not active. DO following to activate it (note: requiring Admin authority).
 
-Open **PowerShell**, then type command:
-```
-dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart
-```
-
-WSL (version 1) will be ready to use after **RESTART**. It's suggested, but optional, to update it to WSL2:
-
-Again, open **PowerShell**, if not yet, type command:
-```
-dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart
-```
-
-Then, **RESTART** machine to complete WSL installation and update to WSL2.
+**A NOTE on 03-15-2022**: New Windows OS offers WSL installing by default of Ubuntu via PowerShell command: 'wsl --install'. My test shows that it's working, but NOT works if restart your system and login with non-admin account. So my suggestion is still to install it by following the mannual steps in [WSL installing docs](https://docs.microsoft.com/en-us/windows/wsl/install-win10#manual-installation-steps).  
 
 
 ### **2.** _Ubuntu within WSL_
 
-**A NOTE on 03-15-2022**: New Windows OS offers WSL installing by default of Ubuntu via PowerShell command: 'wsl --install'. My test shows that it's working, but NOT works if restart your system and login with non-admin account. So my suggestion is still to install it by following the mannual steps in [WSL installing docs](https://docs.microsoft.com/en-us/windows/wsl/install-win10#manual-installation-steps).  
 
 #### (a) Download and Install Ubuntu App for WSL
  
@@ -72,7 +58,7 @@ FIRST, back to WSL1, by open a PowerShell terminal using admin login, and,
 ```
 >wsl --set-version Ubuntu 1
 ```
-It will shutdown any Ubuntu linux terminal and backward WSL2 to 1. Then start Ubuntu again. And make a copy of '/etc/resolv.conf', which actually is a link to '/run/resolvconf/resolv.conf', and edit it as following
+It will shutdown any Ubuntu linux terminal and backward WSL2 to 1. Then start Ubuntu again. And make a copy of '/etc/resolv.conf', which actually is a link to '/run/resolvconf/resolv.conf' or '/mnt/wsl/resolvconf/resolv.conf', and edit it as following, assuming 'resolv.conf' linked to '/run/resolvconf/resolv.conf':
 ```
 $sudo cp /run/resolvconf/resolv.conf /etc/wsl.conf
 
