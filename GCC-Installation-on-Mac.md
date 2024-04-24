@@ -1,13 +1,15 @@
 # GCC Installation on Mac
 
-**UPDATED for Mac OS Big Sur (2024-02-08)**
+**UPDATED for Mac OS Sonoma 14.4.1, Apple M3 Pro (2024-04-24)**
 
 Mac Linux-alike OS doesn't provide upgraded GNU Compliers (GCC), other than LLVM Clang. It says having a gcc and g++ compilers, but actually its Clang (compatible with GCC). Unfortunately and obviously, it doesn't work with FORTRAN code.
+
+Mac default shell NOW is zsh.
 
 ## GNU tools/packages, required by GCC but not provided or upgraded by Apple Inc.
 It's suggested that ***nearly most recent*** stable releases are downloaded from http://ftp.gnu.org.   
 
-(NOTE: those are actually needed for building other libraries. So in order to be automatically loaded, it's better to add the bin folder into #PATH and lib folder into #LD_LIBRARY_PATH (Mac doesn't have this environmental variable anymore, but better have one by doing so in .bashrc).
+(NOTE: those are actually needed for building other libraries. So in order to be automatically loaded, it's better to add the bin folder into #PATH and lib folder into #(DY)LD_LIBRARY_PATH (Mac doesn't have this environmental variable anymore, but better have one by doing so in .zshrc).
 
 (1) **m4-1.4.19**
 
@@ -68,6 +70,7 @@ sudo ln -sf make gnumake
 
 
 (6) **wget2-2.1.0** 
+NOTE: this is NOT working anymore on Mac OS (2024-04-23: error messages with OPENSSL). I didn't try it because CURL is working very well on Mac.
 
 ```
   CC=clang CXX=clang++ ./configure --prefix=/usr/local --with-openssl=auto --without-libpsl --without-libpcre --without-libpcre2
@@ -83,9 +86,15 @@ WGET is required by GCC to download a few external prerequisites. It may be repl
 
 ## GCC Installation
 
-Since Apple had terminated GCC shipped with its bundle of XCODE or standalone Command Line Tools, it's very hard to build GCC from scratch. The choices include third-pary package installing such MacPort, Homebrew. There are some patches existing around, HERE is one of choice maintained in this repositories:
+Since Apple had terminated GCC shipped with its bundle of XCODE or standalone Command Line Tools, it's very hard to build GCC from scratch. The choices include third-pary package installing such MacPort, Homebrew. There are some patches existing around, HERE is one of the best and updating frequently by author (Iains Sandoe):
 
-[GCC 10.3 patched for Darwin OS](https://github.com/fmyuan/gcc-darwin)
+[GCC current-version patched for Darwin OS both Intel(x86-64) and Silicon M (AArch64)](https://github.com/iains/gcc-darwin-arm64)
+
+(0) IF NOT YET, have to install/update XCODE Command Line Tools SDK, which provide system compiler (clang/clang++) headers and libs. And usually the package is under: `/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk` (note this is a soft link, pointing to real version current used) 
+
+```
+xcode-select --install
+```
 
 (1) **prerequisites**
 
@@ -100,31 +109,28 @@ It's better to do the building and installing outside the source code folder.
 ```
 mkdir gcc_builddir
 cd gcc_builddir
- CC=clang CXX=clang++ ../gcc-XXX/configure --prefix=/usr/local/gcc-x --enable-bootstrap --enable-languages=c,c++,fortran --with-native-system-header-dir=/usr/include --with-sysroot=/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk --with-gxx-libcxx-include-dir=/usr/include/c++/v1
+ CC=clang CXX=clang++ ../gcc-XXX/configure --prefix=/usr/local/gcc-x/gcc-x-clang --enable-bootstrap --enable-languages=c,c++,fortran --with-native-system-header-dir=/usr/include --with-sysroot=/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk --with-gxx-libcxx-include-dir=/usr/include/c++/v1
 
-make all
+make all -j10 BOOT_CFLAGS="-O2 -g -Wno-error=deprecated-declarations"
 
 sudo make install
 ```
-`make all` usually takes a long time to finish.
+`make all` usually takes a long time to finish, but with M3 and j10, it's pretty fast.
 
 `make check` doesn't work, if no GNU autogen package.
 
-## MPICH Installation
-For ELM (CLM) and PFLOTRAN, it needs MPI. MPICH is a good choice. It MUST be built with GCC from above. 
+## OPENMPI Installation
+For ELM (CLM) and PFLOTRAN, it needs MPI. OPENMPI is a good choice. It MUST be built with GCC from above. 
 ```
-./configure CC=/usr/local/gcc-x/bin/gcc \
-CXX=/usr/local/gcc-x/bin/g++ \
-FC=/usr/local/gcc-x/bin/gfortran \
-CPP=/usr/local/gcc-x/bin/cpp \
-CFLAGS="-DgFortran -D_LARGE_SOURCE -D_FILE_OFFSET_BITS=64 -I/usr/local/gcc-x/include " \
-CXXFLAGS="-I/usr/local/gcc-x/include " \
-FCFLAGS="-I/usr/local/gcc-x/include " \
-FFLAGS="-I/usr/local/gcc-x/include " \
-LDFLAGS="-L/usr/local/gcc-x/lib " \
---prefix=/usr/local/gcc-x/mpich-3.x-gcc --enable-static --enable-shared
+./configure CC=/usr/local/gcc-x/gcc-x-clang/bin/gcc \
+CXX=/usr/local/gcc-x/gcc-x-clang/bin/g++ \
+FC=/usr/local/gcc-x/gcc-x-clang/bin/gfortran \
+CPP=/usr/local/gcc-x/gcc-x-clang/bin/cpp \
+CPPFLAGS="-DgFortran -D_LARGE_SOURCE -D_FILE_OFFSET_BITS=64 -I/usr/local/gcc-x/gcc-x-clang/include " \
+LDFLAGS="-L/usr/local/gcc-x/gcc-x-clang/lib " \
+--prefix=/usr/local/gcc-x/openmpi-5.x-gcc --enable-static --enable-shared
 ```
-NOTE: (1) higher version of ZLIB may be required (check Mac's version first), such as above the user-built zlib in /usr/local/zlib-1.2.8. If using mac's own zlib, remove those options; (2) in the configuring above, `\` is the line break sign and should be removed if in one line.
+NOTE: in the configuring above, `\` is the line break sign and should be removed if in one line.
 
 Then build and install, as following:
 ```
