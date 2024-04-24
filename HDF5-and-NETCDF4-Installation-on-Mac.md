@@ -7,7 +7,7 @@ For ELM model, NETCDF for FORTRAN is required. NETCDF4 is preferred and requires
 ## HDF5
 Here, as example, HDF5-1.2.3 is going to build, as following:
 ```
-./configure --prefix=/usr/local/gcc-x/openmpi-x-gcc/hdf5-1.12-parallel \
+./configure --prefix=/usr/local/gcc-x/openmpi-x-gcc/hdf5-1.12-parallel --enable-unsupported \
 --enable-parallel --enable-cxx --enable-fortran --enable-shared --enable-static \
 CC=/usr/local/gcc-x/openmpi-x-gcc/openmpi-4.x/bin/mpicc \
 CPPFLAGS=" -DgFortran -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -I/usr/local/gcc-x/openmpi-x-gcc/openmpi-4.x/include -I/usr/local/gcc-x/gcc-x-clang/include" \
