@@ -128,7 +128,7 @@ FC=/usr/local/gcc-x/gcc-x-clang/bin/gfortran \
 CPP=/usr/local/gcc-x/gcc-x-clang/bin/cpp \
 CPPFLAGS="-DgFortran -D_LARGE_SOURCE -D_FILE_OFFSET_BITS=64 -I/usr/local/gcc-x/gcc-x-clang/include " \
 LDFLAGS="-L/usr/local/gcc-x/gcc-x-clang/lib " \
---prefix=/usr/local/gcc-x/openmpi-5.x-gcc --enable-static --enable-shared
+--prefix=/usr/local/gcc-x/openmpi-x-gcc/openmpi-5.x --enable-static --enable-shared
 ```
 NOTE: in the configuring above, `\` is the line break sign and should be removed if in one line.
 
