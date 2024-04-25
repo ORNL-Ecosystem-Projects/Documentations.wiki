@@ -80,12 +80,12 @@ make check
 sudo make install
 ```
 
-### netcdf-fortran-4.6.2 (i.e. FORTRAN library)
+### netcdf-fortran-4.6.1 (i.e. FORTRAN library)
 Similarly as C++ library, C library is required. 
 ```
 ./configure --prefix=/usr/local/gcc-x/openmpi-x-gcc/netcdf-4.x-hdf5-parallel --enable-shared --enable-static \
 CC=/usr/local/gcc-x/openmpi-x-gcc/openmpi-4.x/bin/mpicc \
-RC=/usr/local/gcc-x/openmpi-x-gcc/openmpi-4.x/bin/mpifort \
+FC=/usr/local/gcc-x/openmpi-x-gcc/openmpi-4.x/bin/mpifort \
 CPPFLAGS=" -DgFortran -I/usr/local/gcc-x/openmpi-x-gcc/netcdf-4.x-hdf5-parallel/include -I/usr/local/gcc-x/openmpi-x-gcc/hdf5-1.12-parallel/include" \
 CFLAGS=" -I/usr/local/gcc-x/openmpi-x-gcc/netcdf-4.x-hd5-parallel/include" \
 FCFLAGS=" -I/usr/local/gcc-x/openmpi-x-gcc/netcdf-4.x-hd5-parallel/include" \
