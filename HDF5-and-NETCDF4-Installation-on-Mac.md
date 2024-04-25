@@ -68,9 +68,9 @@ For building C++ library, C library is required.
 CC=/usr/local/gcc-x/openmpi-x-gcc/openmpi-4.x/bin/mpicc \
 CXX=/usr/local/gcc-x/openmpi-x-gcc/openmpi-4.x/bin/mpicxx \
 CPPFLAGS=" -DgFortran -I/usr/local/gcc-x/openmpi-x-gcc/netcdf-4.x-hdf5-parallel/include -I/usr/local/gcc-x/openmpi-x-gcc/hdf5-1.12-parallel/include" \
-CFLAGS=" -I/usr/local/gcc-x/openmpi-x-gcc/netcdf-4.x-hdf5-parallel/include" \
-CXXFLAGS=" -I/usr/local/gcc-x/openmpi-x-gcc/netcdf-4.x-hdf5-parallel/include" \
-LDFLAGS=" -L/usr/local/gcc-x/openmpi-x-gcc/netcdf-4.x-hdf5-parallel/lib"
+CFLAGS=" -I/usr/local/gcc-x/openmpi-x-gcc/netcdf-4.x-hdf5-parallel/include -I/usr/local/gcc-x/openmpi-x-gcc/hdf5-1.12-parallel/include" \
+CXXFLAGS=" -I/usr/local/gcc-x/openmpi-x-gcc/netcdf-4.x-hdf5-parallel/include -I/usr/local/gcc-x/openmpi-x-gcc/hdf5-1.12-parallel/include" \
+LDFLAGS=" -L/usr/local/gcc-x/openmpi-x-gcc/netcdf-4.x-hdf5-parallel/lib -lnetcdf -L/usr/local/gcc-x/openmpi-x-gcc/hdf5-1.12-parallel/lib -lhdf5_hl -lhdf5"
 
 ```
 Then,
