@@ -120,6 +120,9 @@ sudo make install
 `make check` doesn't work, if no GNU autogen package.
 
 ## OPENMPI Installation
+
+NOTE on 04-30-2024: OPENMPI has an issue with Fortran LD_FLAGS: -Wl,common_use_dylib, which causes netcdf fortran problem.
+
 For ELM (CLM) and PFLOTRAN, it needs MPI. OPENMPI is a good choice. It MUST be built with GCC from above. 
 ```
 ./configure CC=/usr/local/gcc-x/gcc-x-clang/bin/gcc \
@@ -136,5 +139,36 @@ Then build and install, as following:
 ```
 make all
 make check
+sudo make install
+```
+
+
+## MPICH Installation
+
+Alternatively to OPENMPI, MPICH can be built based on GCC from above.
+
+The configuring is:
+```
+./configure \
+  CC=/usr/local/gcc-x/gcc-x-clang/bin/gcc \
+  CXX=/usr/local/gcc-x/gcc-x-clang/bin/g++ \
+  FC=/usr/local/gcc-x/gcc-x-clang/bin/gfortran \
+  F77=/usr/local/gcc-x/gcc-x-clang/bin/gfortran \
+  CPP=/usr/local/gcc-x/gcc-x-clang/bin/cpp \
+  CPPFLAGS='-DgFortran -D_LARGE_SOURCE -D_FILE_OFFSET_BITS=64 -I/usr/local/gcc-x/gcc-x-clang/include' \
+  CFLAGS='-DgFortran -D_LARGE_SOURCE -D_FILE_OFFSET_BITS=64 -I/usr/local/gcc-x/gcc-x-clang/include' \
+  CXXFLAGS='-I/usr/local/gcc-x/gcc-x-clang/include' \
+  FCFLAGS='-I/usr/local/gcc-x/gcc-x-clang/include' \
+  FFLAGS='-I/usr/local/gcc-x/gcc-x-clang/include' \
+  LDFLAGS='-L/usr/local/gcc-x/gcc-x-clang/lib' \
+  --prefix=/usr/local/gcc-x/mpich-x-gcc/mpich-4.x --enable-static --enable-shared
+```
+
+After successfully configured, do following:
+```
+make all
+
+make test
+
 sudo make install
 ```
