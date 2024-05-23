@@ -1,6 +1,6 @@
 # **ELM Examples of Setting-up, Configuring, Building, and Running I**
 
-Updated: 04-29-2024
+Updated: 05-23-2024
 
 **__NOTE:__** 
 
@@ -15,7 +15,9 @@ Updated: 04-29-2024
 
 An extra note (04-04-29): If you're using python 3.12 or above, 'distutils' IS totally removed but which are required by CIME. The alternative is 'setuptools', and if install it like: pip3 install setuptools, it will work seamlessly. 
 
-As briefed before [], There are *3 consecutive stages*: 'accelerated spinup' -> '(normal) spinup' -> 'transient', with later stage depending on previous one. Each stage requires *3 steps*: create, setup/build, and run.
+As briefed before (https://github.com/fmyuan/E3SM/wiki#1-codes-inputdata-and-scripts-for-configuring-building-and-running), There are **3 consecutive stages**: ```accelerated spinup``` -> ```(normal) spinup``` -> ```transient```, with ***later stage*** depending on ***previous one***. Each stage requires ***3 steps***: create, setup/build, and run.
+
+
 
 
 
