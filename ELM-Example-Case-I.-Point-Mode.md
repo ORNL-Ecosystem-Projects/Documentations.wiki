@@ -16,45 +16,104 @@ Updated: 04-29-2024
 An extra note (04-04-29): If you're using python 3.12 or above, 'distutils' IS totally removed but which are required by CIME. The alternative is 'setuptools', and if install it like: pip3 install setuptools, it will work seamlessly. 
 
 
-* **STEP 1. Create a PTELM case**
+* **STEP 1. Create a ELM_USRDAT case**
 
+***(1) If in 'accelerated spinup' stage.***
 ```
   cd $E3SM_ROOT/cime/scripts
 
-  ./create_newcase -case $PROJECT_E3SM/cases/Test_elm-I1850CNPRDCTCBC -mach $MACH_NAME -compiler gnu -mpilib mpich -res ELM_USRDAT -compset I1850CNPRDCTCBC
+  ./create_newcase -case $PROJECT_E3SM/cases/Test_elm-I1850CNRDCTCBC_adspinup -mach $MACH_NAME -compiler gnu -mpilib mpich -res ELM_USRDAT -compset I1850CNRDCTCBC
+```
+NOTE: $MACH_NAME is one of machines supported in E3SM, which names could be found in $E3SM_ROOT/cime_config/machines/config_machine.xml.
+
+***(2) If in '(normal) spinup' stage.***
+```
+  cd $E3SM_ROOT/cime/scripts
+
+  ./create_newcase -case $PROJECT_E3SM/cases/Test_elm-I1850CNPRDCTCBC -mach $MACH_NAME -compiler gnu -mpilib mpich -res ELM_USRDAT -compset I1850CNRDCTCBC
 ```
 
-NOTE: $MACH_NAME is one of machines supported in E3SM, which names could be found in $PROJECT_E3SM/cime_config/machines/config_machine.xml.
+***(3) If in 'transient' stage.***
+```
+  cd $E3SM_ROOT/cime/scripts
+
+  ./create_newcase -case $PROJECT_E3SM/cases/Test_elm-I20TRCNPRDCTCBC -mach $MACH_NAME -compiler gnu -mpilib mpich -res ELM_USRDAT -compset I20TRCNPRDCTCBC
+```
+
 
 * **STEP 2. Build the case created in STEP 1 (user-defined 1 point dataset, namely '1x1pt_US-Brw' from 1985-2015)**
 
-```  
-cd $PROJECT_E3SM/cases/Test_elm-I1850CNPRDCTCBC
 
-./xmlchange: (or, vi env_run.xml)
+***(1) If in 'accelerated spinup' stage.***
+```  
+cd $PROJECT_E3SM/cases/Test_elm-I1850CNRDCTCBC_adspinup
+
+./xmlchange (or, vi env_run.xml)
              DATM_MODE=CLM1PT
              DATM_CLMNCEP_YR_START=1985
              DATM_CLMNCEP_YR_END=2015
              ELM_USRDAT_NAME=1x1pt_US-Brw_GRID
-             ELM_FORCE_COLDSTART=on
-             
+
+./xmlchange ELM_FORCE_COLDSTART=on  
 ./xmlchange --append --id ELM_BLDNML_OPTS --val "-bgc_spinup on"
-(if ad spinup stage)
-  
+./xmlchange STOP_N=200
+./xmlchange STOP_OPTION=nyear
+```
+
+***(1) If in 'accelerated spinup' stage.***
+```  
+cd $PROJECT_E3SM/cases/Test_elm-I1850CNRDCTCBC_adspinup
+
+./xmlchange (or, vi env_run.xml)
+             DATM_MODE=CLM1PT
+             DATM_CLMNCEP_YR_START=1985
+             DATM_CLMNCEP_YR_END=2015
+             ELM_USRDAT_NAME=1x1pt_US-Brw_GRID
+
+./xmlchange ELM_FORCE_COLDSTART=on  
+./xmlchange --append --id ELM_BLDNML_OPTS --val "-bgc_spinup on"
+./xmlchange STOP_N=200
+./xmlchange STOP_OPTION=nyear
+```
+
+***(3) If in 'accelerated spinup' stage.***
+```  
+cd $PROJECT_E3SM/cases/Test_elm-I1850CNRDCTCBC_adspinup
+
+./xmlchange (or, vi env_run.xml)
+             DATM_MODE=CLM1PT
+             DATM_CLMNCEP_YR_START=1985
+             DATM_CLMNCEP_YR_END=2015
+             ELM_USRDAT_NAME=1x1pt_US-Brw_GRID
+
+./xmlchange ELM_FORCE_COLDSTART=on  
+./xmlchange --append --id ELM_BLDNML_OPTS --val "-bgc_spinup on"
+./xmlchange STOP_N=200
+./xmlchange STOP_OPTION=nyear
+```
+
+
+
+After configuration above,
+
+```
 ./case.setup 
 (./case.setup --clean FOR cleaning-up)
 
 ```
 
+NOTE that,
+
 If it's the first time, the ```./case.setup``` will generate a long sentence of error message something like:
 
 ```
 failed with error 'ERROR : CLM build-namelist::ELMBuildNamelist::add_default() : No default value found for fsurdat.
-            Are defaults provided for this resolution and land mask?' from dir '/Users/f9y/project_e3sm/cases/Test_elm-I1850CNPRDCTCBC/Buildconf/elmconf'
+            Are defaults provided for this resolution and land mask?' from dir '/Users/f9y/project_e3sm/cases/Test_elm-I1850CNRDCTCBC_spinup/Buildconf/elmconf'
 ```
 
 It indicates 'fsurdat' NOT correctly set up, and mostly it's due to 'pt-e3sm-inputdata' 's file name issue. So do a softlink to the correct file, such as:
 ```
+
 ``` 
 
 
