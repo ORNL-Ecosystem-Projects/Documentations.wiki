@@ -15,6 +15,9 @@ Updated: 04-29-2024
 
 An extra note (04-04-29): If you're using python 3.12 or above, 'distutils' IS totally removed but which are required by CIME. The alternative is 'setuptools', and if install it like: pip3 install setuptools, it will work seamlessly. 
 
+As briefed before [], There are *3 consecutive stages*: 'accelerated spinup' -> '(normal) spinup' -> 'transient', with later stage depending on previous one. Each stage requires *3 steps*: create, setup/build, and run.
+
+
 
 * **STEP 1. Create a ELM_USRDAT case**
 
@@ -41,7 +44,7 @@ NOTE: $MACH_NAME is one of machines supported in E3SM, which names could be foun
 ```
 
 
-* **STEP 2. Build the case created in STEP 1 (user-defined 1 point dataset, namely '1x1pt_US-Brw' from 1985-2015)**
+* **STEP 2. Setup and Build the case created in STEP 1 (user-defined 1 point dataset, namely '1x1pt_US-Brw' from 1985-2015)**
 
 
 ***(1) If in 'accelerated spinup' stage.***
@@ -60,9 +63,9 @@ cd $PROJECT_E3SM/cases/Test_elm-I1850CNRDCTCBC_adspinup
 ./xmlchange STOP_OPTION=nyear
 ```
 
-***(1) If in 'accelerated spinup' stage.***
+***(2) If in '(normal) spinup' stage.***
 ```  
-cd $PROJECT_E3SM/cases/Test_elm-I1850CNRDCTCBC_adspinup
+cd $PROJECT_E3SM/cases/Test_elm-I1850CNPRDCTCBC
 
 ./xmlchange (or, vi env_run.xml)
              DATM_MODE=CLM1PT
@@ -70,15 +73,19 @@ cd $PROJECT_E3SM/cases/Test_elm-I1850CNRDCTCBC_adspinup
              DATM_CLMNCEP_YR_END=2015
              ELM_USRDAT_NAME=1x1pt_US-Brw_GRID
 
-./xmlchange ELM_FORCE_COLDSTART=on  
-./xmlchange --append --id ELM_BLDNML_OPTS --val "-bgc_spinup on"
-./xmlchange STOP_N=200
+./echo " 
+ finidat = '$PROJECT_E3SM/runs/Test_elm-I1850CNRDCTCBC_adspinup/run/Test_elm-I1850CNRDCTCBC_adspinup.elm.r.0201-01-01-00000.nc'
+" >> user_nl_elm;
+
+./xmlchange STOP_N=600
 ./xmlchange STOP_OPTION=nyear
 ```
 
-***(3) If in 'accelerated spinup' stage.***
+**NOTE**, `$PROJECT_E3SM/runs/` is the root for your simulations, WHICH totally upon your machine setting in model. You *MUST* know where exactly it is on your machine. AND the file is from the previous 'accelerated spinup' stage, which you *MUST* make sure is in referred path.
+
+***(3) If in 'transient' stage.***
 ```  
-cd $PROJECT_E3SM/cases/Test_elm-I1850CNRDCTCBC_adspinup
+cd $PROJECT_E3SM/cases/Test_elm-I20TRCNPRDCTCBC
 
 ./xmlchange (or, vi env_run.xml)
              DATM_MODE=CLM1PT
@@ -86,11 +93,18 @@ cd $PROJECT_E3SM/cases/Test_elm-I1850CNRDCTCBC_adspinup
              DATM_CLMNCEP_YR_END=2015
              ELM_USRDAT_NAME=1x1pt_US-Brw_GRID
 
-./xmlchange ELM_FORCE_COLDSTART=on  
-./xmlchange --append --id ELM_BLDNML_OPTS --val "-bgc_spinup on"
-./xmlchange STOP_N=200
+
+./echo " 
+ finidat = '$PROJECT_E3SM/runs/Test_elm-I1850CNPRDCTCBC/run/Test_elm-I1850CNPRDCTCBC.elm.r.0601-01-01-00000.nc'
+" >> user_nl_elm;
+
+./xmlchange STOP_N=165
 ./xmlchange STOP_OPTION=nyear
+
+
 ```
+
+**NOTE**, AGAIN - `$PROJECT_E3SM/runs/` is the root for your simulations, WHICH totally upon your machine setting in model. You *MUST* know where exactly it is on your machine. AND the file is from the previous '(normal) spinup' stage, which you *MUST* make sure is in referred path.
 
 
 
@@ -123,16 +137,31 @@ It indicates 'fsurdat' NOT correctly set up, and mostly it's due to 'pt-e3sm-inp
 (./case.build --clean FOR cleaning-up ALL components, and you may want to clean-up one or two)
 ```
 
-The above steps will create a 'bld/' and '/run' directories, for model building and running, under:
+The above steps will create a 'bld/' and '/run' directories, for model building and running (which you can look for results):
+
+
+***(1) If in 'accelerated spinup' stage.***
 ```
-$PROJECT_E3SM/Test_elm-I1850CNPRDCTCBC/
+$PROJECT_E3SM/runs/Test_elm-I1850CNRDCTCBC_adspinup/
 ``` 
+
+***(3) If in '(normal) spinup' stage.***
+```
+$PROJECT_E3SM/runs/Test_elm-I1850CNPRDCTCBC/
+``` 
+
+***(3) If in 'transient' stage.***
+```
+$PROJECT_E3SM/runs/Test_elm-I20TRCNPRDCTCBC/
+``` 
+
 
 * **STEP 3. Run the case**
 
 ```
   ./case.submit
 ```
+
 
 
 **NOTE:** THIS Case example would be simulating AmeriFlux US-Brw tower site more reasonably, if using a phenologically-modified ELM, in which upper 3 soil-layer averaged temperature is used to drive leaf-out for stressed PFTs, SEE [modified ELM phenology](https://github.com/fmyuan/E3SM/commit/fffff28226c1258f5455cc773691302bad80d621)
