@@ -125,6 +125,12 @@ This will install MPICH, of recent version, into `/usr/bin`, usually with gcc/g+
 FOR Openmpi, it's installed as:
 ```
 sudo apt install openmpi-bin
+sudo apt install libopenmpi-dev
+```
+
+After installing mpi, you can do the following to obtain inc and libs for your use.
+```
+mpicc --showme
 ```
 
 
