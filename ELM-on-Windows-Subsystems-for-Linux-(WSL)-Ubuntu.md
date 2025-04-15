@@ -1,4 +1,5 @@
 # **A GUIDE to Prepare WSL/Ubuntu For ELM**
+(LAST updated on 2025-04-25)
 
 ## **I.** WSL/Ubuntu on Windows OS
 
@@ -113,7 +114,7 @@ sudo apt install build-essential
 ### **2.** _MPI Wrappers for gcc_
 ELM can be built/run in non-mpi modes, so MPI wrappers for gcc compilers are OPTIONAL. BUT usually local laptop/desktop system for ELM is a basical system for ELM development for further work in HPC, it's strongly to have MPI wrappers and running environments. 
 
-MPI wrapper, such as MPICH, can be installed as following:
+MPI wrapper, such as MPICH, OPENMPI, can be installed as following:
 
 ```
 sudo apt-get install mpich
@@ -128,7 +129,7 @@ sudo apt install openmpi-bin
 sudo apt install libopenmpi-dev
 ```
 
-After installing mpi, you can do the following to obtain inc and libs for your use.
+After installing openmpi, you can do the following to obtain inc and libs for your use.
 ```
 mpicc --showme
 ```
@@ -161,94 +162,45 @@ sudo apt-get install zlib1g-dev
 
 NOTE that package name is '...1g-...' (before letter **g** is **number 1** NOT **letter l**)
 
-
-* HDF5 downloading and building:
-
-```
-wget https://support.hdfgroup.org/ftp/HDF5/releases/hdf5-1.10/hdf5-1.10.7/src/hdf5-1.10.7.tar.gz --no-check-certificate
-```
-
-**NOTE:** IF `wget` not installed, try to install it: `sudo apt-get install wget`
+* HDF5 openmpi version
 
 ```
-tar -xf hdf5-1.10.7.tar.gz
-
-cd hdf5-1.10.7
-
-CC=mpicc FC=mpif90 CPPFLAGS='-DgFortran -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64' ./configure --prefix=/usr/local/hdf5-1.10-parallel --enable-parallel --enable-fortran
-```
-
-**NOTE:** For ``configure`` command OR following ``make all && make check``to work, likely need to install GNU `m4`, like: `sudo apt-get install m4`
-
-If configuring above shows no error, then build/check/install as following:
+sudo apt install libhdf5-openmpi-dev
 
 ```
-make all
-make check
+
+The installation directory is: `/usr/lib/x86_64-linux/hdf5/openmpi/`. NOTE this directory appears as a bunch of soft links.
+
+
+* Netcdf4-C library openmpi version
+```
+sudo apt install libnetcdf-mpi-dev 
 ```
 
-This 'check' may not pass for some parallel testing. It shall be OK. If checking stops due to this, run `make check -i`, ignoring those failures.
+The installation directory is: `/usr/lib/x86_64-linux/netcdf/mpi`. ONCE again, modifying `.bashrc` to add library/include path
 
 ```
-sudo make install
-```
-
-This final step will install it into `/usr/local/hdf5-1.10-parallel`. For easy use of hdf5 commands and libraries, **edit `~/.bashrc`** to append HDF5 path and library, like following:
-
-```
-export HDF5_PATH=/usr/local/hdf5-1.10-parallel
-export PATH=$HDF5_PATH/bin:$PATH
-export LD_LIBRARY_PATH=$HDF5_PATH/lib:$LD_LIBRARY_PATH
-```
-
-**TO allow** this modification effective immediately, run command: `source ~/.bashrc`
-
-* Netcdf4-C library (and utilities) downloading and building
-
-```
-wget https://github.com/Unidata/netcdf-c/archive/refs/tags/v4.8.0.tar.gz
-
-tar -xf v4.8.0.tar.gz
-
-cd netcdf-c-4.8.0
-```
-NOTE: this directory name is upon what the untar command above produced.
-
-```
-CC=mpicc CPPFLAGS='-DgFortran -I/usr/local/hdf5-1.10-parallel/include' LDFLAGS='-L/usr/local/hdf5-1.10-parallel/lib' ./configure --prefix=/usr/local/netcdf-4.x-hdf5-parallel --enable-netcdf4 --enable-shared --enable-static --disable-doxygen --disable-dap
-```
-
-IF configuring above is successful, then run command:
-
-```
-make all
-make check
-sudo make install
-```
-
-The installation directory is: `/usr/local/netcdf-4.x-hdf5-parallel`. ONCE again, modifying `.bashrc` to have netcdf path/lib.
-
-```
-export NETCDF_PATH=/usr/local/netcdf-4.x-hdf5-parallel
+export NETCDF_PATH=/usr/lib/x86_64-linux/netcdf/mpi
 export PATH=$NETCDF_PATH/bin:$PATH
+export NETCDF_C_PATH=$NETCDF_PATH
 export LD_LIBRARY_PATH=$NETCDF_PATH/lib:$LD_LIBRARY_PATH
 ```
 
-* Netcdf-4 Fortran downloading and library building
+* CURRENTLY (2025-04-15), Netcdf-4 Fortran mpi version MUST be built by user. So do downloading and library building as following
 
 NOTE: Either netcdf-4 fortran or netcdf-cxx is based on netcdf-4 C library just built/installed above.
 
 Downloading:
 
 ```
-wget https://github.com/Unidata/netcdf-fortran/archive/refs/tags/v4.5.3.tar.gz
+wget https://github.com/Unidata/netcdf-fortran/archive/refs/tags/v4.6.2.tar.gz
 ```
 
 Building:
 ```
-tar -xf v4.5.3.tar.gz
-cd netcdf-fortran-4.5.3
-CC=mpicc FC=mpif90 CPPFLAGS='-DgFortran -I/usr/local/netcdf-4.x-hdf5-parallel/include -I/usr/local/hdf5-1.10-parallel/include' LDFLAGS='-L/usr/local/netcdf-4.x-hdf5-parallel/lib -L/usr/local/hdf5-1.10-parallel/lib' ./configure --prefix=/usr/local/netcdf-4.x-hdf5-parallel --enable-shared --enable-static
+tar -xf v4.6.2.tar.gz
+cd netcdf-fortran-4.6.2
+CC=mpicc FC=mpif90 CPPFLAGS='-DgFortran -I/usr/lib/x86_64-linux-gnu/netcdf/mpi/include' LDFLAGS='-Wl,-rpath=/usr/lib/x86_64-linux-gnu/netcdf/mpi/lib -L/usr/lib/x86_64-linux-gnu/netcdf/mpi/lib' ./configure --prefix=/usr/lib/x86_64-linux-gnu/netcdf/mpi --enable-shared --enable-static
 ```
 
 NOTE: This configuring includes netcdf-c headers and library directories. IF successful, then build/check/install:
@@ -261,11 +213,11 @@ sudo make install
 
 The netcdf-fortran library is installed into same directory as netcdf-c library. So NO need to modify .bashrc.
 
-**TIPS:** At this point, it would show configurations of both netcdf-c and netcdf-fortran, by run command:
+**TIPS:** At this point, it would show configurations of netcdf-fortran, by run command:
 
-`nc-config --all`
+`nf-config --all`
 
-And also it will show how to obtain headers/libraries, including full path of directories, for either netcdf-c or netcdf-fortran, using `nc-config` or `nf-config`
+And also it will show how to obtain headers/libraries, including full path of directories, using `nf-config --flibs`
 
 ### **2.** Tools/Packages Required for Setting-up, Configuring, and/or Running ELM
 
