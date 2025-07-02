@@ -13,7 +13,9 @@
 
 **__Example Cases__** 
 
-* [CASE I](https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/ELM-Example-Case-I.-Point-Mode), [CASE II](https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/ELM-Example-Case-II.-Point-Mode-with-Coupler-Bypass-option-(CPL_BYPASS)---'site'), [CASE III](https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/ELM-Example-Case-III.-Point-Mode-with-Coupler-Bypass-option-(CPL_BYPASS)---'gswp3'), [CASE IV](https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/ELM-Example-Case-IV.-One-Single-Step-to-Setup-Build-Run-ELM,-using-OLMT)
+* [CASE I](https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/ELM-Example-Case-I.-Point-Mode)
+* [CASE II](https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/ELM-Example-Case-II.-Point-Mode-with-Coupler-Bypass-option-(CPL_BYPASS)---'site')
+* [CASE III](https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/ELM-Example-Case-III.-Point-Mode-with-Coupler-Bypass-option-(CPL_BYPASS)---'gswp3'), [CASE IV](https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/ELM-Example-Case-IV.-One-Single-Step-to-Setup-Build-Run-ELM,-using-OLMT)
 
 * [CASE V](https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/ELM-Example-Case-V.--elm-ats-coupled) - ELM-ATS coupled
 
