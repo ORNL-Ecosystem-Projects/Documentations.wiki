@@ -4,11 +4,12 @@
 
 **__A short description to ELM on a machine.__** 
 
+* For a cluster of ORNL, **cades-baseline**, see [ELM on cades-baseline](https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/ELM-on-cades%E2%80%90baseline:-environments,-building,-and-running#elm-on-ornl-cades-baseline-environments-building-and-running)
+
 * For **MacOS/Linux**, see [compilers](https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/GCC-Installation-on-Mac) , [Libraries](https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/HDF5-and-NETCDF4-Installation-on-Mac), [ELM on macOS/linux](https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/ELM-on-Mac-OSX:-environments,-building,-and-running)
 
 * For **Windows/WSL**, see [ELM on WSL/Ubuntu](https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/ELM-on-Windows-Subsystems-for-Linux-(WSL)-Ubuntu)
 
-* For a cluster of ORNL, **cades-baseline**, see [ELM on cades-baseline](https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/ELM-on-cades-baseline:-environments,-building,-and-running)
 
 **__Example Cases__** 
 
@@ -16,7 +17,7 @@
 
 * [CASE V](https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/ELM-Example-Case-V.--elm-ats-coupled) - ELM-ATS coupled
 
-* [CASE VI](https://github.com/fmyuan/E3SM/wiki/ELM-Example-Case-VI.--ELM-running-from-pre-stage-restarts#elm-examples-of-setting-up-configuring-building-and-running-vi) - ELM-ATS case of transient stage starting from pre-staged restarts
+* [CASE VI](https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/ELM-Example-Case-VI.--ELM-running-from-pre-stage-restarts#elm-examples-of-setting-up-configuring-building-and-running-vi) - ELM-ATS case of transient stage starting from pre-staged restarts
 
 ### **(1) _Codes_, _Inputdata_, and _Scripts_ for configuring, building, and running**
 
@@ -163,16 +164,14 @@ and,
 
 
 
-**TIP**: Create, Setup, Configure, Build, and Run multi-stage offline ELM in **ONE SINGLE STEP**, using [OLMT](https://github.com/dmricciuto/OLMT.git). Please check out the example: [CASE IV](https://github.com/fmyuan/E3SM/wiki/ELM-Example-Case-IV.-One-Single-Step-to-Setup-Build-Run-ELM,-using-OLMT)
+**TIP**: Create, Setup, Configure, Build, and Run multi-stage offline ELM in **ONE SINGLE STEP**, using [OLMT](https://github.com/dmricciuto/OLMT.git). Please check out the example: [CASE IV](https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/ELM-Example-Case-IV.-One-Single-Step-to-Setup-Build-Run-ELM,-using-OLMT)
 
 
 
 ## ELM How-To
-[A General Guide on Mac OS](https://github.com/fmyuan/E3SM/wiki/ALM-on-Mac-OSX:-environments,-building,-and-running) 
+[A General Guide on Mac OS](https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/ELM-on-Mac-OSX:-environments,-building,-and-running) 
 
-**UPDATED (2018-09-25): GCC 8.2 installation for** [High Sierra (darwin 10.13.6)](https://github.com/fmyuan/E3SM/wiki/GCC-8.2-Building-on-Mac-OSX-High-Sierra-(darwin-10.13.6)#gcc-82-installation-on-mac-osx-high-sierra)
-
-[A Briefing Guide on CADES@ornl](https://github.com/fmyuan/E3SM/wiki/ELM-on-cades,-or-condo:-environments,-building,-and-running)
+[A Briefing Guide on CADES-baselie in ORNL](https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/ELM-on-cades-baseline:-environments,-building,-and-running)
 
 ## PFLOTRAN How-To
 
