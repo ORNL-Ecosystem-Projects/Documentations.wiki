@@ -6,16 +6,20 @@
 
 * For a cluster of ORNL, **cades-baseline**, see [ELM on cades-baseline](https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/ELM-on-cades%E2%80%90baseline:-environments,-building,-and-running#elm-on-ornl-cades-baseline-environments-building-and-running)
 
-* For **MacOS/Linux**, see [compilers](https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/GCC-Installation-on-Mac) , [Libraries](https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/HDF5-and-NETCDF4-Installation-on-Mac), [ELM on macOS/linux](https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/ELM-on-Mac-OSX:-environments,-building,-and-running)
+* For **MacOS/Linux**, see [compilers](https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/GCC-Installation-on-Mac), [Libraries](https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/HDF5-and-NETCDF4-Installation-on-Mac), [ELM on macOS/linux](https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/ELM-on-Mac-OSX:-environments,-building,-and-running)
 
 * For **Windows/WSL**, see [ELM on WSL/Ubuntu](https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/ELM-on-Windows-Subsystems-for-Linux-(WSL)-Ubuntu)
 
 
 **__Example Cases__** 
 
-* [CASE I](https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/ELM-Example-Case-I.-Point-Mode)
-* [CASE II](https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/ELM-Example-Case-II.-Point-Mode-with-Coupler-Bypass-option-(CPL_BYPASS)---'site')
-* [CASE III](https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/ELM-Example-Case-III.-Point-Mode-with-Coupler-Bypass-option-(CPL_BYPASS)---'gswp3'), [CASE IV](https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/ELM-Example-Case-IV.-One-Single-Step-to-Setup-Build-Run-ELM,-using-OLMT)
+* [CASE I](https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/ELM-Example-Case-I.-Point-Mode) - Single point mode (`site`)
+
+* [CASE II](https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/ELM-Example-Case-II.-Point-Mode-with-Coupler-Bypass-option-(CPL_BYPASS)---'site') - Single point mode (`site`) with CPL_BYPASS option
+
+* [CASE III](https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/ELM-Example-Case-III.-Point-Mode-with-Coupler-Bypass-option-(CPL_BYPASS)---'gswp3') - GSWP3 forcing data with CPL_BYPASS option
+
+* [CASE IV](https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/ELM-Example-Case-IV.-One-Single-Step-to-Setup-Build-Run-ELM,-using-OLMT) - One Single Step to Setup-Build-Run-ELM using-OLMT
 
 * [CASE V](https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/ELM-Example-Case-V.--elm-ats-coupled) - ELM-ATS coupled
 
