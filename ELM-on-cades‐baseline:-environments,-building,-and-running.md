@@ -127,7 +127,36 @@ export PATH=/ccsopen/home/zdr/opt/perl/bin:$PATH
 ### I-3. E3SM codes & Input data
 
 #### for CADES-baselibe machine settings 
-There is specific branch for our system, https://github.com/E3SM-Project/E3SM.git, branch ```fmyuan/ornl-cades-baseline-machine-settings``` [```trunk E3SM```](https://github.com/E3SM-Project/E3SM)
+There is specific branch for our system, https://github.com/E3SM-Project/E3SM.git, branch ```fmyuan/ornl-cades-baseline-machine-settings``` [```trunk E3SM for cades-baseline```](https:https://github.com/E3SM-Project/E3SM/tree/fmyuan/ornl-cades-baseline-machine-settings)
+
+for example, if you'd like model to be in your proj-shared directory like:
+```
+cd /gpfs/wolf2/cades/cli185/proj-shared/$USER/models/
+git clone https://github.com/E3SM-Project/E3SM.git
+
+cd E3SM
+git cherry-pick c17b050504ac88ea7ef9a333cfff347a108ee4d1
+(this will 'cades-baseline' machine settings)
+```
+
+#### E3SM external submodule initiate and update
+There are a bunch of external models as E3SM's submodules, which must be updated after git clone source codes above.
+
+```
+git submodule init
+git submodule update -f --recursive
+```
+VERY likely, the updating will have troubles when you first time to do so. 
+
+The suggested methods to solve this issue is to set up a ssh authorization key in your github.com account, and then copy its public key to your cades-baseline home. It's little bit inconvenient. Alternatively, simply edit the file under 'E3SM/.git/config', replacing all 'git@github.com:' to 'https://github.com/', or using the following perl command:
+```
+cd .git
+perl -pi -e 's/com:/com\//g' ./.git/config
+perl -pi -e 's/git@/https:\/\//g' ./.gitconfig
+
+```
+
+
 
 #### E3SM input data on CADES-baseline
 ```
@@ -149,4 +178,4 @@ We try to keep a minimal but full copy of E3SM inputdata in this folder.
 
 **NOTE:** For ELM CUSTOMIZED configuration with options of [*CPL_BYPASS & User-defined PFT*](https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/elm-model-customizing-(1)-cpl_bypass)
 
-**NOTE:** For this example and other to work, it is needed to clone* [pt-e3sm-inputdata repo](https://github.com/fmyuan/pt-e3sm-inputdata)
+**NOTE:** For this example and other to work, it is needed to clone [*pt-e3sm-inputdata repository*](https://github.com/fmyuan/pt-e3sm-inputdata)
