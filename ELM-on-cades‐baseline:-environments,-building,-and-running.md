@@ -147,6 +147,6 @@ We try to keep a minimal but full copy of E3SM inputdata in this folder.
 
 ### -----------------------------------------------------------------
 
-[**NOTE:** *For ELM CUSTOMIZED configuration with options of CPL_BYPASS & User-defined PFT*](https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/elm-model-customizing-(1)-cpl_bypass)
+**NOTE:** For ELM CUSTOMIZED configuration with options of [*CPL_BYPASS & User-defined PFT*](https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/elm-model-customizing-(1)-cpl_bypass)
 
-[**NOTE:** *For this example and other to work, it is needed to clone pt-e3sm-inputdata repo*](https://github.com/fmyuan/pt-e3sm-inputdata)
+**NOTE:** For this example and other to work, it is needed to clone* [pt-e3sm-inputdata repo](https://github.com/fmyuan/pt-e3sm-inputdata)
