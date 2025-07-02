@@ -4,17 +4,17 @@
 
 **__A short description to ELM on a machine.__** 
 
-* For **MacOS/Linux**, see [compilers](https://github.com/fmyuan/E3SM/wiki/GCC-Installation-on-Mac) , [Libraries](https://github.com/fmyuan/E3SM/wiki/HDF5-and-NETCDF4-Installation-on-Mac), [ELM on macOS/linux](https://github.com/fmyuan/E3SM/wiki/ELM-on-Mac-OSX:-environments,-building,-and-running)
+* For **MacOS/Linux**, see [compilers](https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/GCC-Installation-on-Mac) , [Libraries](https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/HDF5-and-NETCDF4-Installation-on-Mac), [ELM on macOS/linux](https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/ELM-on-Mac-OSX:-environments,-building,-and-running)
 
-* For **Windows/WSL**, see [ELM on WSL/Ubuntu](https://github.com/fmyuan/E3SM/wiki/ELM-on-Windows-Subsystems-for-Linux-(WSL)-Ubuntu)
+* For **Windows/WSL**, see [ELM on WSL/Ubuntu](https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/ELM-on-Windows-Subsystems-for-Linux-(WSL)-Ubuntu)
 
-* For a cluster of ORNL, **cades**, see [ELM on cades](https://github.com/fmyuan/E3SM/wiki/ELM-on-cades,-or-condo:-environments,-building,-and-running)
+* For a cluster of ORNL, **cades-baseline**, see [ELM on cades-baseline](https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/ELM-on-cades-baseline:-environments,-building,-and-running)
 
 **__Example Cases__** 
 
-* [CASE I](https://github.com/fmyuan/E3SM/wiki/ELM-Example-Case-I.-Point-Mode), [CASE II](https://github.com/fmyuan/E3SM/wiki/ELM-Example-Case-II.-Point-Mode-with-Coupler-Bypass-option-(CPL_BYPASS)---'site'), [CASE III](https://github.com/fmyuan/E3SM/wiki/ELM-Example-Case-III.-Point-Mode-with-Coupler-Bypass-option-(CPL_BYPASS)---'gswp3'), [CASE IV](https://github.com/fmyuan/E3SM/wiki/ELM-Example-Case-IV.-One-Single-Step-to-Setup-Build-Run-ELM,-using-OLMT)
+* [CASE I](https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/ELM-Example-Case-I.-Point-Mode), [CASE II](https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/ELM-Example-Case-II.-Point-Mode-with-Coupler-Bypass-option-(CPL_BYPASS)---'site'), [CASE III](https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/ELM-Example-Case-III.-Point-Mode-with-Coupler-Bypass-option-(CPL_BYPASS)---'gswp3'), [CASE IV](https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/ELM-Example-Case-IV.-One-Single-Step-to-Setup-Build-Run-ELM,-using-OLMT)
 
-* [CASE V](https://github.com/fmyuan/E3SM/wiki/ELM-Example-Case-V.--elm-ats-coupled) - ELM-ATS coupled
+* [CASE V](https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/ELM-Example-Case-V.--elm-ats-coupled) - ELM-ATS coupled
 
 * [CASE VI](https://github.com/fmyuan/E3SM/wiki/ELM-Example-Case-VI.--ELM-running-from-pre-stage-restarts#elm-examples-of-setting-up-configuring-building-and-running-vi) - ELM-ATS case of transient stage starting from pre-staged restarts
 
