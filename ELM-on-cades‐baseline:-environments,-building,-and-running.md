@@ -1,28 +1,39 @@
-# ELM (ALM formerly) on CADES, OR-CONDO: environments, building, and running
+# ELM on ORNL CADES-baseline: environments, building, and running
 
-**UPDATED: ```2022-03-10``` for the most recent E3SM master with modified user-defined PFT**
+**UPDATED: ```2025-07-02``` for the most recent E3SM master with modified machine settings**
 
-**** NOTE: this is for CCSI users. ****
+****NOTE: this is for CCSI users, with an account associated with Project CLI185 only.****
+
+****System Docs: https://docs.cades.olcf.ornl.gov/baseline_user_guide/baseline_user_guide.html**** 
 
 ## I. Environments
 
-### I-1. TWO shared spaces (CCSI users)
+### I-1. project-wide disk spaces 
 
-     /software/user_tools/current/cades-ccsi/
+***ONE project home space, with VERY LIMITED disk space, and NOT regularly purged. SO PLEASE DON'T PUT anything large there.***
+```
+     /ccsopen/proj/cli185
+```
+This is for group accessible tools: (1) PETSc, ALQUIMIA, etc. for PFLOTRAN users; (2) ATS tools and executables (excluding sources and builds) modulized. 
 
-This is for group accessible tools. 
 
-Currently for PFLOTRAN, we have gcc compiler, with parallel support (OPENMPI),  built ***PETSc*** (```PETSC_DIR=/software/user_tools/current/cades-ccsi/petsc4pf/openmpi-1.10-gcc-5.3``` for version 3.8x; OR, ```PETSC_DIR=/software/user_tools/current/cades-ccsi/petsc-x/openmpi-1.10-gcc-5.3``` for version 3.9x or above).
+***TWO project user accessible spaces, BUT not writable by other than creator***. THIS implies that creator must do house-cleaning from time to time.
+```
+     /gpfs/wolf2/cades/cli185/proj-shared
+     /gpfs/wolf2/cades/cli185/scratch/$USER
+```
 
-     /lustre/or-scratch/cades-ccsi/
+***ONE all user accessible spaces, BUT not writable by other than creator***.
+```
+    /gpfs/wolf2/cades/cli185/world-shared
+```
 
-this is for group usable file space. Hereafter, it's referred by $CCSI_DIR. Users shall have a folder under this. 
 
- LOGIN node: or-slurm-login.ornl.gov
+ LOGIN node: baseline.ccs.ornl.gov
  
-i.e. access by `ssh or-slurm-login.ornl.gov`
+i.e. access by `baseline.ccs.ornl.gov`
 
-Note: ./proj-shared, ./world-shared, and ./scratch are for what they are supposed to.
+Note: ...../proj-shared, ...../world-shared, and ......./scratch are for what they are supposed to.
 
 ###  I-2. ENV suggestions
      
