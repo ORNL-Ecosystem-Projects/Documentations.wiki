@@ -37,7 +37,7 @@ The screenshot of following shows mainly 3 data subdirectories: ```atm/``` for a
 AS shown below, domain file normally is under ```share/domain```, in which a subdirectory ```domain.clm``` specifically for land component, i.e. ELM (formerly CLM). A global half-degree domain file, `domain.lnd.360x720_cruncep.c20190221.nc` is highlighted. Usually this domain can be used for ALL components in ELM, but DATM may have its own domain file, as highlighted under ```atm/datm7/domain.T62.050609_smallvillelA.nc```, which used by atm_forcing.datm7.Qian.T62* datasets.
 
 <p align="center">
-<img src="https://github.com/amanzi/COMPASS-ELM-ATS/wiki/e3sm_inputdata01.png" alt="a brief view of e3sm domain file structure" height="1200" width="600"/>
+<img src="https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/images/e3sm_inputdata01.png" alt="a brief view of e3sm domain file structure" height="1200" width="600"/>
 </p>
 
 
@@ -50,7 +50,7 @@ Again ELM data needs are depending upon COMPSET, resolution, and specific option
 
 
 <p align="center">
-<img src="https://github.com/amanzi/COMPASS-ELM-ATS/wiki/e3sm_inputdata03.png" alt="a brief view of e3sm land model input file structure" height="1200" width="600"/>
+<img src="https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/images/e3sm_inputdata03.png" alt="a brief view of e3sm land model input file structure" height="1200" width="600"/>
 </p>
 
 
@@ -62,7 +62,7 @@ Again ELM data needs are depending upon COMPSET, resolution, and specific option
 As mentioned above, so-called OFFLINE ELM is actually forcing data, i.e. DATM, driven land model. The DATM data sets are very complicated, as structured as the following screenshoot. The highlighted are minimum required in most cases. NOTE: for actual meteorological forcings, e.g. ```atm_forcing.datm7.*/``` or ```1x1pt_*``` or ```42_FLUXNETSITES```, ONLY one set is required.
 
 <p align="center">
-<img src="https://github.com/amanzi/COMPASS-ELM-ATS/wiki/e3sm_inputdata02.png" alt="a brief view of e3sm land model meteorological forcing file structure" height="1200" width="600"/>
+<img src="https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/images/e3sm_inputdata02.png" alt="a brief view of e3sm land model meteorological forcing file structure" height="1200" width="600"/>
 </p>
 
 <br>
@@ -73,7 +73,7 @@ Also NOTED in above screenshot, a specifically highlighted ```atm/datm7/atm_forc
 
 And by default, ```atm/datm7/atm_forcing.datm7.GSWP3.0.5d.v2.c180716/``` forcing dataset is structured as highlighted in the following:
 <p align="center">
-<img src="https://github.com/amanzi/COMPASS-ELM-ATS/wiki/e3sm_inputdata02a.png" alt="a brief view of e3sm land model meteorological forcing file structure" height="400" width="600"/>
+<img src="https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/images/e3sm_inputdata02a.png" alt="a brief view of e3sm land model meteorological forcing file structure" height="400" width="600"/>
 </p>
 
 <br>
@@ -322,7 +322,7 @@ variables:
 ELM requires at least one set of land surface properties, namely called ```surface data```. Some of these surface properties are timely varing, namely called ```landuse time series data``` (LULC), which is used in post-1850 simulations and may be optional. They are usually under ```$INPUTDATA_ROOT/lnd/clm2/surfdata_map/```.
 
 <p align="center">
-<img src="https://github.com/amanzi/COMPASS-ELM-ATS/wiki/e3sm_inputdata04.png" alt="a brief view of e3sm land surface properties" height="1200" width="600"/>
+<img src="https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/images/e3sm_inputdata04.png" alt="a brief view of e3sm land surface properties" height="1200" width="600"/>
 </p>
 
 
