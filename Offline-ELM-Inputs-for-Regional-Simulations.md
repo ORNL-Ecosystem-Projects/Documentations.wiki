@@ -24,7 +24,7 @@ $E3SM_SRC_ROOT/component/mosart/cime_config/
 
 The screenshot of following shows mainly 3 data subdirectories: ```atm/``` for atmosphere component; ```lnd/clm2``` for ELM component; and ```share/``` for domain (or mesh) files and specifically including ```/domain.clm/``` for ELM domain file, 
 <p align="center">
-<img src="https://github.com/amanzi/COMPASS-ELM-ATS/wiki/e3sm_inputdata00.png" alt="a brief view of e3sm input data file structure" height="1200" width="600"/>
+<img src="https://github.com/ORNL-Ecosystem-Projects/Documentations/wiki/images/e3sm_inputdata00.png" alt="a brief view of e3sm input data file structure" height="1200" width="600"/>
 </p>
 
 
