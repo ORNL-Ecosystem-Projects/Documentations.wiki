@@ -88,26 +88,27 @@ echo "MYWORLD_SHARED: $MYWORLD_SHARED"
 echo "MYPROJ_SCRATCH: $MYPROJ_SCRATCH"
 
 # the following 2 modules are gcc-8.5.0 based
-module load python/3.11-anaconda3
-module load cmake/3.26.3
+module load miniforge3/24.11.3-0
+module load cmake/3.30/5
 
-# above module load  will actually load gcc/12.2.0 and openmpi/4.0.4
-module load gcc/12.2.0
-module load openmpi/4.0.4
+module load DefApps
+# above module load will actually load gcc/12.4.0 and openmpi/5.0.5
+#module load gcc/12.2.0
+#module load openmpi/4.0.4
 export OPENMPI_DIR=${OLCF_OPENMPI_ROOT}
 
-module load openblas/0.3.23
+module load openblas/0.3.28
 export BLASLAPACK_LIBDIR=${OLCF_OPENBLAS_ROOT}/lib
 
 # (optional) NCO tool package
 module load nco
 
 # libs for ELM and PFLOTRAN
-module load hdf5/1.14.3
-module load netcdf-c/4.9.2-h5f
-module load netcdf-fortran/4.6.1-h5f
-module load netcdf-cxx/4.2
-module load parallel-netcdf/1.12.3
+module load hdf5/1.14.5-mpi
+module load netcdf-c/4.9.2-mpi-h5f
+module load netcdf-fortran/4.6.1-mpi-h5f
+module load netcdf-cxx/4.2-mpi
+module load parallel-netcdf/1.12.3-mpi
 export HDF5_PATH=${OLCF_HDF5_ROOT}
 export NETCDF_C_PATH=${OLCF_NETCDF_C_ROOT}
 export NETCDF_FORTRAN_PATH=${OLCF_NETCDF_FORTRAN_ROOT}
@@ -135,8 +136,8 @@ cd /gpfs/wolf2/cades/cli185/proj-shared/$USER/models/
 git clone https://github.com/E3SM-Project/E3SM.git
 
 cd E3SM
-git cherry-pick c17b050504ac88ea7ef9a333cfff347a108ee4d1
-(this will 'cades-baseline' machine settings)
+git cherry-pick 6647cc6e5604e216a39dbf0e0ffec32924a0f644
+(this will be for 'cades-baseline' machine settings)
 ```
 
 #### E3SM external submodule initiate and update
